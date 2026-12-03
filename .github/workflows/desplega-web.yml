@@ -5,6 +5,8 @@ on:
     branches:
       - main
   workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
 
 permissions:
   contents: read
@@ -16,7 +18,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  versions:
+    runs-on: ubuntu-latest
+    outputs:
+      remigi_sha: ${{ steps.versions.outputs.remigi_sha }}
+      cal_publicar: ${{ steps.versions.outputs.cal_publicar }}
+    steps:
+      - name: Comprova les versions publicades
+        id: versions
+        env:
+          TAULER_SHA: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          remigi_sha=$(git ls-remote --exit-code https://github.com/segueix/remigi.git refs/heads/main | cut -f1)
+          [[ "$remigi_sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "remigi_sha=$remigi_sha" >> "$GITHUB_OUTPUT"
+          cal_publicar=true
+          if [[ "$EVENT" == schedule ]]; then
+            publicat=$(curl --fail --silent --show-error --max-time 15 "https://eltauler.cat/versions-desplegades.txt?sha=$TAULER_SHA" || true)
+            if [[ "$publicat" == "$TAULER_SHA $remigi_sha" ]]; then
+              cal_publicar=false
+            fi
+          fi
+          echo "cal_publicar=$cal_publicar" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: versions
+    if: needs.versions.outputs.cal_publicar == 'true'
     runs-on: ubuntu-latest
 
     steps:
@@ -35,6 +64,8 @@ jobs:
           repository: segueix/remigi
           path: remigi-src
           token: ${{ secrets.REMIGI_TOKEN }}
+          ref: ${{ needs.versions.outputs.remigi_sha }}
+          persist-credentials: false
 
       - name: Prepara Node
         uses: actions/setup-node@v4
@@ -67,6 +98,12 @@ jobs:
 
       - name: Optimitza la portada per jugar a escacs
         run: python site/scripts/inject-seo.py site/index.html
+
+      - name: Anota les versions que es publicaran
+        env:
+          TAULER_SHA: ${{ github.sha }}
+          REMIGI_SHA: ${{ needs.versions.outputs.remigi_sha }}
+        run: printf '%s %s\n' "$TAULER_SHA" "$REMIGI_SHA" > site/versions-desplegades.txt
 
       - name: Configura GitHub Pages
         uses: actions/configure-pages@v5
