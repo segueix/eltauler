@@ -36,7 +36,7 @@ jobs:
           echo "remigi_sha=$remigi_sha" >> "$GITHUB_OUTPUT"
           cal_publicar=true
           if [[ "$EVENT" == schedule ]]; then
-            publicat=$(curl --fail --silent --show-error --max-time 15 "https://eltauler.cat/versions-desplegades.txt?sha=$TAULER_SHA" || true)
+            publicat=$(curl --fail --silent --show-error --max-time 15 "https://eltauler.cat/versions-desplegades.txt?run=$GITHUB_RUN_ID")
             if [[ "$publicat" == "$TAULER_SHA $remigi_sha" ]]; then
               cal_publicar=false
             fi
