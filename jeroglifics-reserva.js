@@ -7,6 +7,304 @@
 // >>> RESERVA (generat) >>>
 const RESERVE = [
  {
+  "id": "hgr_r5k11p4pp2p581p2N31P2B2P5PP1r1R2K2b",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "source": "reserve",
+  "fen": "r5k1/1p4pp/2p5/8/1p2N3/1P2B2P/5PP1/r1R2K2 b - - 4 30",
+  "sideToMove": "b",
+  "line": [
+   "a1c1",
+   "e3c1",
+   "a8a1",
+   "f1e2",
+   "a1c1"
+  ],
+  "sanLine": [
+   "Rxc1+",
+   "Bxc1",
+   "Ra1",
+   "Ke2",
+   "Rxc1"
+  ],
+  "finalType": "pin",
+  "difficulty": 34,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "bestMove": "a1c1",
+  "bestMoveSan": "Rxc1+",
+  "solutionMoves": [
+   "a1c1",
+   "a8a1",
+   "a1c1"
+  ],
+  "replyMoves": [
+   "e3c1",
+   "f1e2"
+  ],
+  "theme": "pin",
+  "tacticKind": "clavada",
+  "playerMove": null,
+  "conclusion": {
+   "version": 1,
+   "fen": "r5k1/1p4pp/2p5/8/1p2N3/1P2B2P/5PP1/r1R2K2 b - - 4 30",
+   "line": [
+    "a1c1",
+    "e3c1",
+    "a8a1",
+    "f1e2",
+    "a1c1"
+   ],
+   "finalFen": "6k1/1p4pp/2p5/8/1p2N3/1P5P/4KPP1/2r5 w - - 0 33",
+   "kind": "material",
+   "finalSan": "Rxc1",
+   "gain": 3,
+   "checkedReplies": 16,
+   "checkedAlternatives": 18,
+   "explanation": "Rxc1 culmina la combinació: el guany material ja s’ha produït i es conserven almenys 3 punts nets després de qualsevol resposta immediata legal. Stockfish confirma que la millor defensa no iguala la posició.",
+   "uniqueness": "Cap altra jugada legal culmina aquest guany material ara. Stockfish també descarta una altra continuació amb avantatge decisiu.",
+   "alternativeSan": "c5",
+   "alternativeLine": [
+    "c5",
+    "Kd2",
+    "b6",
+    "Kc2"
+   ],
+   "alternativeEval": {
+    "type": "cp",
+    "value": -72
+   },
+   "minDepth": 14,
+   "requestedDepth": 16,
+   "sacrifices": []
+  },
+  "finalMotif": "pin",
+  "finalMotifs": [
+   "pin",
+   "major_win"
+  ],
+  "finalMotifLabel": "clavada",
+  "finalMotifReason": "Segona jugada (Ra1): La torre a a1 clava l'alfil contra el rei. La jugada final (Rxc1) en cobra el guany.",
+  "origin": "engine_selfplay",
+  "sourceGameId": null,
+  "sourceFen": "r5k1/1p4pp/2p5/8/1p2N3/1P2B2P/5PP1/r1R2K2 b - - 4 30",
+  "sourceMoveNumber": null,
+  "adaptationNote": null,
+  "difficultyPercent": 34,
+  "ratingEstimate": null,
+  "pv": [
+   "a1c1",
+   "e3c1",
+   "a8a1",
+   "f1e2",
+   "a1c1"
+  ],
+  "evalBefore": 543,
+  "publishedAt": 1796486024426
+ },
+ {
+  "id": "hgr_87p1p2p2Q1P2kp22q3p13R2P15PK1r7w",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "source": "reserve",
+  "fen": "8/7p/1p2p2Q/1P2kp2/2q3p1/3R2P1/5PK1/r7 w - - 6 46",
+  "sideToMove": "w",
+  "line": [
+   "h6g7",
+   "e5e4",
+   "d3e3",
+   "e4d5",
+   "g7e5"
+  ],
+  "sanLine": [
+   "Qg7+",
+   "Ke4",
+   "Re3+",
+   "Kd5",
+   "Qe5#"
+  ],
+  "finalType": "mate",
+  "difficulty": 53,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "bestMove": "h6g7",
+  "bestMoveSan": "Qg7+",
+  "solutionMoves": [
+   "h6g7",
+   "d3e3",
+   "g7e5"
+  ],
+  "replyMoves": [
+   "e5e4",
+   "e4d5"
+  ],
+  "theme": "mate",
+  "tacticKind": "escac i mat",
+  "playerMove": null,
+  "conclusion": {
+   "version": 1,
+   "fen": "8/7p/1p2p2Q/1P2kp2/2q3p1/3R2P1/5PK1/r7 w - - 6 46",
+   "line": [
+    "h6g7",
+    "e5e4",
+    "d3e3",
+    "e4d5",
+    "g7e5"
+   ],
+   "finalFen": "8/7p/1p2p3/1P1kQp2/2q3p1/4R1P1/5PK1/r7 b - - 11 48",
+   "kind": "mate",
+   "finalSan": "Qe5#",
+   "gain": null,
+   "checkedReplies": 0,
+   "checkedAlternatives": 32,
+   "explanation": "Qe5# és escac i mat: el rei està amenaçat i el rival no té cap resposta legal.",
+   "uniqueness": "S’han comprovat les altres 32 jugades legals: cap no fa mat en aquesta posició.",
+   "alternativeSan": "Qxa1",
+   "alternativeLine": [
+    "Qxa1",
+    "Kd6",
+    "Qa3+",
+    "Qc5"
+   ],
+   "alternativeEval": {
+    "type": "cp",
+    "value": 632
+   },
+   "minDepth": 14,
+   "requestedDepth": 16,
+   "sacrifices": []
+  },
+  "finalMotif": "mate",
+  "finalMotifs": [
+   "mate",
+   "fork",
+   "check"
+  ],
+  "finalMotifLabel": "escac i mat",
+  "finalMotifReason": "La seqüència acaba en escac i mat.",
+  "origin": "engine_selfplay",
+  "sourceGameId": null,
+  "sourceFen": "8/7p/1p2p2Q/1P2kp2/2q3p1/3R2P1/5PK1/r7 w - - 6 46",
+  "sourceMoveNumber": null,
+  "adaptationNote": null,
+  "difficultyPercent": 53,
+  "ratingEstimate": null,
+  "pv": [
+   "h6g7",
+   "e5e4",
+   "d3e3",
+   "e4d5",
+   "g7e5"
+  ],
+  "evalBefore": 9970,
+  "publishedAt": 1796486008647
+ },
+ {
+  "id": "hgr_5K1k6p12p4r5P21P5R6p188w",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "source": "reserve",
+  "fen": "5K1k/6p1/2p4r/5P2/1P5R/6p1/8/8 w - - 10 48",
+  "sideToMove": "w",
+  "line": [
+   "f5f6",
+   "h8h7",
+   "f6g7",
+   "h6h4",
+   "g7g8q"
+  ],
+  "sanLine": [
+   "f6",
+   "Kh7",
+   "fxg7",
+   "Rxh4",
+   "g8=Q+"
+  ],
+  "finalType": "promotion",
+  "difficulty": 37,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "bestMove": "f5f6",
+  "bestMoveSan": "f6",
+  "solutionMoves": [
+   "f5f6",
+   "f6g7",
+   "g7g8q"
+  ],
+  "replyMoves": [
+   "h8h7",
+   "h6h4"
+  ],
+  "theme": "promotion",
+  "tacticKind": "promoció",
+  "playerMove": null,
+  "conclusion": {
+   "version": 1,
+   "fen": "5K1k/6p1/2p4r/5P2/1P5R/6p1/8/8 w - - 10 48",
+   "line": [
+    "f5f6",
+    "h8h7",
+    "f6g7",
+    "h6h4",
+    "g7g8q"
+   ],
+   "finalFen": "5KQ1/7k/2p5/8/1P5r/6p1/8/8 b - - 0 50",
+   "kind": "promotion",
+   "finalSan": "g8=Q+",
+   "gain": 4,
+   "checkedReplies": 1,
+   "checkedAlternatives": 7,
+   "explanation": "g8=Q+ culmina la combinació: el guany material ja s’ha produït i es conserven almenys 4 punts nets després de qualsevol resposta immediata legal. Stockfish confirma que la millor defensa no iguala la posició.",
+   "uniqueness": "Cap altra jugada legal culmina aquest guany material ara. Stockfish també descarta una altra continuació amb avantatge decisiu.",
+   "alternativeSan": "g8=B+",
+   "alternativeLine": [
+    "g8=B+",
+    "Kh6",
+    "Ke7",
+    "Rxb4"
+   ],
+   "alternativeEval": {
+    "type": "cp",
+    "value": -776
+   },
+   "minDepth": 14,
+   "requestedDepth": 16,
+   "sacrifices": []
+  },
+  "finalMotif": "promotion",
+  "finalMotifs": [
+   "promotion",
+   "check"
+  ],
+  "finalMotifLabel": "promoció",
+  "finalMotifReason": "La jugada final corona un peó a g8.",
+  "origin": "engine_selfplay",
+  "sourceGameId": null,
+  "sourceFen": "5K1k/6p1/2p4r/5P2/1P5R/6p1/8/8 w - - 10 48",
+  "sourceMoveNumber": null,
+  "adaptationNote": null,
+  "difficultyPercent": 37,
+  "ratingEstimate": null,
+  "pv": [
+   "f5f6",
+   "h8h7",
+   "f6g7",
+   "h6h4",
+   "g7g8q"
+  ],
+  "evalBefore": 650,
+  "publishedAt": 1796485267273
+ },
+ {
   "id": "hgr_r4rk1pb2ppbp1pn3p12q5Q2N42P1P1P1P2B1PBP2",
   "createdAt": 0,
   "updatedAt": 0,
