@@ -2467,18 +2467,25 @@ function ensureHistoryTv() {
                 : 'La peça es marca durant 1,5 segons abans de moure’s');
             $('#history-tv-comment').text(s.comment && s.comment.fen === s.fen ? s.comment.text : '').toggleClass('is-empty', !s.comment);
             const color = s.playerColor === 'b' ? 'les negres' : 'les blanques';
-            $('#history-tv-control-note').text(s.control
+            $('#history-tv-exercise').toggle(!!s.challenge);
+            $('#history-tv-exercise-title').text(s.challenge ? (s.challenge.kind === 'jeroglific' ? 'Jeroglífic · jugada ' + s.challenge.step + ' de 2' : 'Ho veus? · una jugada') : '');
+            $('#history-tv-exercise-feedback').text(s.challenge ? s.challenge.feedback : '');
+            $('#history-tv-solution, #history-tv-skip').prop('disabled', !s.challenge || s.challenge.waiting);
+            $('#history-tv-control-note').text(s.challenge ? 'Mou les teves peces al tauler per resoldre el repte.' : s.control
                 ? 'Variant de prova: mous ' + color + '. ' + (s.yourTurn ? 'Toca una peça i el destí, o arrossega-la.' : s.finished ? 'Variant acabada.' : 'Stockfish respon amb l’altre color.')
                     + ' La partida original es conserva.'
-                : 'Agafa el control per provar una jugada amb ' + color + '.');
+                : s.summaryMode ? 'Revisió interactiva: només els moments clau. També pots explorar la partida manualment.'
+                    : 'Agafa el control per provar una jugada amb ' + color + '.');
             $('#history-tv-variation').text(s.control && s.variation.length ? 'Variant: ' + s.variation.join(' · ') : '').prop('hidden', !s.control);
             $('#history-tv-status').text(s.error || (s.finished ? (s.control ? 'Final de la variant.' : 'Final de la partida guardada.')
-                : s.paused ? 'En pausa.' : s.yourTurn ? 'Et toca moure.' : s.preview ? 'Preparant la jugada…' : s.busy ? 'Analitzant la posició…' : 'Reproduint…'));
+                : s.paused ? 'En pausa.' : s.challenge ? 'Resol el repte al tauler.' : s.yourTurn ? 'Et toca moure.' : s.preview ? 'Preparant la jugada…' : s.busy ? (s.summaryMode ? 'Preparant el moment clau…' : 'Analitzant la posició…') : 'Reproduint…'));
             HISTORY_TV.audio.render();
         }
     });
     $('#history-tv-speed').html(Object.entries(TV.TV_CONFIG.SPEEDS).map(([id, p]) => '<option value="' + id + '">' + p.label + '</option>').join(''))
         .val(TV.tvNormalizePrefs(historyTvPrefs()).speed).on('change', ev => { HISTORY_TV.player.setSpeed(ev.target.value); HISTORY_TV.audio.sync(true); });
+    $('#history-tv-solution').on('click', () => HISTORY_TV.player.showSolution());
+    $('#history-tv-skip').on('click', () => HISTORY_TV.player.skipExercise());
     $('#history-tv-control').on('click', () => {
         const p = syncHistoryTvPosition(); if (!p) return;
         stopReviewTts(); stopGameNarration();
@@ -2512,7 +2519,9 @@ function loadHistoryTv(entry, atIndex = 0) {
     HISTORY_TV.entry = entry;
     clearHistoryTvSelection();
     p.load({ moves: getHistoryMoves(entry), startFen: historyInitialFen(entry), playerColor: entry.playerColor,
-        roc: entry.roc || (entry.opponent && entry.opponent.elo) || currentElo });
+        roc: entry.roc || (entry.opponent && entry.opponent.elo) || currentElo,
+        summary: !historyEntryIsImported(entry),
+        reviews: [...(entry.moveReviews || []), ...(entry.severeErrors || [])] });
     if (atIndex) p.seek(atIndex);
     if (historyBoard) historyBoard.resize();
 }
@@ -13264,10 +13273,13 @@ function updateHistoryControls() {
     $('#history-pause').prop('disabled', !has || !playing);
     $('#history-prev').prop('disabled', !has || (s && s.control ? !s.canUndo : historyReplay.moveIndex <= 0));
     $('#history-next').prop('disabled', !has || playing || (s && s.control ? s.finished || s.playerColor === historyReplay.game.turn() : atEnd));
-    $('#history-tv-control').prop('disabled', !has || (!s?.control && historyReplay.game.game_over()))
+    $('#history-tv-control').prop('disabled', !has || !!s?.challenge || (!s?.control && historyReplay.game.game_over()))
         .attr('aria-pressed', String(!!s?.control)).toggleClass('is-active', !!s?.control)
         .text(s?.control ? 'Reprèn la partida original' : 'Agafa el control');
-    if (s) $('#history-tv-speed').val(s.speed);
+    if (s) {
+        $('#history-tv-speed').val(s.speed);
+        $('#history-play').html('<svg class="btn-ic" aria-hidden="true"><use href="#ic-play"/></svg>' + (s.summaryMode && !s.control ? 'Revisa els moments clau' : 'Reprodueix'));
+    }
 }
 
 function updateHistoryProgress() {
@@ -13276,7 +13288,8 @@ function updateHistoryProgress() {
         progress.text('0/0');
         return;
     }
-    progress.text(`${historyReplay.moveIndex}/${historyReplay.moves.length}`);
+    const s = historyReplay.tvState;
+    progress.text(s?.summaryMode && !s.control ? 'Moment ' + s.momentNumber + '/' + s.momentCount : `${historyReplay.moveIndex}/${historyReplay.moves.length}`);
 }
 
 // Transcripció clicable de la partida oberta a l'historial: cada jugada duu el
@@ -14595,6 +14608,7 @@ function loadHistoryEntry(entry) {
                 loadHistoryTv(entry, atIndex);
             }
             applyHistoryEntryBody(entry, loadedMoves);
+            if (HISTORY_TV.entry === entry && HISTORY_TV.player) HISTORY_TV.player.setReviews([...(entry.moveReviews || []), ...(entry.severeErrors || [])]);
             updateHistoryDetails(entry);
             renderHistoryMovesList();
         });
@@ -18051,7 +18065,11 @@ function historyStepBack() {
 }
 function startHistoryPlayback() {
     const p = syncHistoryTvPosition();
-    if (p) { stopReviewTts(); stopGameNarration(); p.play(); HISTORY_TV.audio.sync(true); }
+    if (p) {
+        const entry = historyReplay.entry;
+        p.setReviews([...(entry.moveReviews || []), ...(entry.severeErrors || [])]);
+        stopReviewTts(); stopGameNarration(); p.play(); HISTORY_TV.audio.sync(true);
+    }
 }
 
 function stopTvPlayback() {
@@ -36925,6 +36943,25 @@ function showPostGameReview(msg, finalPrecision, counts, onClose, options = {}) 
         });
     }
 
+    const reviewTvBtn = $('#btn-review-tv');
+    const reviewTvEntry = Object.prototype.hasOwnProperty.call(options, 'tvEntry') ? options.tvEntry : (options.entry || null);
+    reviewTvBtn.toggle(!!reviewTvEntry && !historyEntryIsImported(reviewTvEntry) && getHistoryMoves(reviewTvEntry).length > 0);
+    reviewTvBtn.off('click').on('click', async () => {
+        if (!reviewTvEntry) return;
+        if (reviewAutoCloseTimer) { clearTimeout(reviewAutoCloseTimer); reviewAutoCloseTimer = null; }
+        if (reviewOpenDelayTimer) { clearTimeout(reviewOpenDelayTimer); reviewOpenDelayTimer = null; }
+        modal.hide(); checkmateOverlay.hide(); stopGameClock();
+        $('#game-screen').removeClass('active').hide();
+        $('#start-screen, #league-screen, #stats-screen, #settings-screen').hide();
+        $('#history-screen').show();
+        navStack = []; navPush('history-screen');
+        initHistoryBoard(); renderGameHistory(); openHistoryEntry(reviewTvEntry);
+        if (!historyEntryIsHydrated(reviewTvEntry)) await ensureHistoryEntryBody(reviewTvEntry);
+        if (!historyReplay || historyReplay.entry !== reviewTvEntry || getCurrentScreen() !== 'history-screen') return;
+        resizeHistoryBoardToViewport();
+        startHistoryPlayback();
+    });
+
     const hasMatchErrors = currentGameErrors.length > 0;
     const reviewErrorsBtn = $('#btn-review-errors');
     if (reviewErrorsBtn.length) {
@@ -38932,6 +38969,7 @@ function handleGameOver(manualResign = false, timeoutColor = null) {
         showPostGameReview(reviewHeader, finalPrecision, reviewCounts, onClose, {
             finalClock: finalClockSnapshot, playerColor: playerColor, oppName: finalClockOppName,
             leagueFinal: leagueFinalInfo,
+            tvEntry: !isExplorerMode && !isBessoMode && !blunderMode && !calibrationGameWasActive ? gameHistory[gameHistory.length - 1] : null,
             showCheckmate: showCheckmate,
             quickReveal: quickResolve,
             growthTask: growthTask,
