@@ -2426,7 +2426,9 @@ function mountReviewCinema() {
     host.appendChild(side);
     HISTORY_TV.cinema = true;
     $('#history-screen').hide();
-    $('#review-cinema-screen').show();
+    $('#review-cinema-screen').removeClass('has-challenge has-reward review-finished').show();
+    $('#history-tv-comment, #history-tv-exercise-feedback').empty();
+    $('#history-tv-exercise, #history-tv-reward').hide();
     document.body.classList.add('review-cinema-active');
     $('#review-cinema-exit').off('click').on('click', () => { closeReviewCinema(); navStack.pop(); });
     $('#review-cinema-history').off('click').on('click', () => { closeReviewCinema(true); navStack.pop(); navPush('history-screen'); });
@@ -2443,8 +2445,13 @@ function closeReviewCinema(toHistory = false) {
     document.body.classList.remove('review-cinema-active');
     $('#review-cinema-screen').hide();
     if (toHistory) {
+        const entry = historyReplay && historyReplay.entry, at = historyReplay && historyReplay.moveIndex;
         $('#history-screen').show();
-        if (historyReplay && historyReplay.entry) loadHistoryTv(historyReplay.entry, historyReplay.moveIndex);
+        renderGameHistory();
+        if (entry) {
+            openHistoryEntry(entry);
+            if (at && HISTORY_TV.player) HISTORY_TV.player.seek(at);
+        }
         resizeHistoryBoardToViewport();
     } else { $('#start-screen').show(); }
 }
@@ -18151,7 +18158,12 @@ async function openHistoryTvReview(entry) {
     $('#review-cinema-moment').text('Preparant els moments clau…');
     $('#review-cinema-stars').text('★ 0 · Total ' + reviewTvStarsTotal());
     $('#review-cinema-history').hide();
-    if (!historyEntryIsHydrated(entry)) await ensureHistoryEntryBody(entry);
+    try {
+        if (!historyEntryIsHydrated(entry)) await ensureHistoryEntryBody(entry);
+    } catch (_) {
+        if (HISTORY_TV.cinema && token === HISTORY_TV.cinemaToken) $('#review-cinema-moment').text('No s’ha pogut carregar la partida.');
+        return;
+    }
     if (!HISTORY_TV.cinema || token !== HISTORY_TV.cinemaToken) return;
     // Carrega el mateix reproductor i tauler sense obrir ni pintar l'historial.
     initHistoryBoard(entry);
