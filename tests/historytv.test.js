@@ -190,7 +190,7 @@ describe('revisió interactiva de la partida pròpia', () => {
         expect(H.selectReviewMoments(Chess, START, ['e4','e5'], 'b', reviews).map(m => m.kind)).toEqual(['final']);
         expect(H.selectReviewMoments(Chess, START, ['d4','d5'], 'w', reviews).map(m => m.kind)).toEqual(['final']);
     });
-    test('una variant de mat en dues jugades verificat es converteix en jeroglífic', () => {
+    test('una variant de mat en dues jugades es converteix en jeroglífic i premia amb tres estrelles', async () => {
         // Cerca una línia de mat en dos en una posició KQK, per no dependre d’una notació inventada.
         const fen = 'k7/8/1K6/8/3Q4/8/8/8 w - - 0 1';
         const start = new Chess(fen);
@@ -209,6 +209,23 @@ describe('revisió interactiva de la partida pròpia', () => {
         expect(found).not.toBeNull();
         const pv = found.map(m => m.from+m.to+(m.promotion||''));
         expect(H.exerciseLine(Chess, {bestMove:pv[0],bestMovePv:pv}, fen)).toEqual(pv);
+        const actual = start.moves({verbose:true}).find(m => m.san !== found[0].san);
+        const awardStars = jest.fn(() => true), {p} = setup({awardStars, startFen:fen});
+        p.load({startFen:fen,moves:[actual.san],playerColor:'w',summary:true,reviews:[
+            {fen,playerMove:actual.from+actual.to,bestMove:pv[0],bestMovePv:pv,quality:'blunder',cpLoss:300}
+        ]});
+        p.play(); await tick(20000);
+        expect(p.state().challenge).toMatchObject({kind:'jeroglific',step:1});
+        expect(p.userMove(found[0].from,found[0].to)).toBe(true);
+        expect(p.state().challenge.step).toBe(2);
+        expect(p.state().sessionStars).toBe(0);
+        expect(p.userMove(found[2].from,found[2].to)).toBe(true);
+        await tick(1);
+        expect(p.state().reward).toEqual({earned:3,amount:3,kind:'jeroglific'});
+        expect(awardStars).toHaveBeenCalledWith(0,3);
+        await tick(50000);
+        expect(p.state().finished).toBe(true);
+        expect(p.chess().history()).toEqual([actual.san]);
     });
     test('el repte accepta la solució, restaura l’original i salta al final', async () => {
         const awardStars = jest.fn(() => true);
@@ -266,4 +283,16 @@ describe('estrelles de la revisió', () => {
         expect(p.state().sessionStars).toBe(1);
         expect(awardStars).toHaveBeenCalledTimes(1);
     });
+});
+
+test('la TV postpartida té una sala independent i no obre la llista de l’historial', () => {
+    const fs = require('fs');
+    const app = fs.readFileSync(require.resolve('../app.js'),'utf8');
+    const html = fs.readFileSync(require.resolve('../index.html'),'utf8');
+    const open = app.slice(app.indexOf('async function openHistoryTvReview('), app.indexOf('function startHistoryPlayback()'));
+    expect(open).toContain('mountReviewCinema()');
+    expect(open).toContain("navPush('review-cinema-screen')");
+    expect(open).not.toContain("$('#history-screen').show()");
+    expect(html).toContain('id="review-cinema-screen"');
+    expect(html).toContain('id="history-tv-reward"');
 });
