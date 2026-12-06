@@ -142,7 +142,7 @@
         }
         function halt() {
             epoch++;
-            if (challenge) { challenge = null; restoreOriginal(index); comment = null; }
+            if (challenge || reward) { challenge = null; restoreOriginal(index); comment = null; }
             resolveChallenge = null; reward = null;
             timers.forEach((resolve, id) => { clearT(id); resolve(false); }); timers.clear();
             Array.from(pending).forEach(cancel => cancel());
