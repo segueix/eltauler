@@ -132,7 +132,7 @@
         }
         function halt() {
             epoch++;
-            if (challenge) { challenge = null; restoreOriginal(index); }
+            if (challenge) { challenge = null; restoreOriginal(index); comment = null; }
             resolveChallenge = null;
             timers.forEach((resolve, id) => { clearT(id); resolve(false); }); timers.clear();
             Array.from(pending).forEach(cancel => cancel());
@@ -296,8 +296,10 @@
                     await summarySay(ask, e);
                     if (!alive(e)) return;
                     challenge = { ...m, step:0, waiting:false, feedback:'' };
-                    busy = false; render();
-                    const result = await guarded(new Promise(resolve => { resolveChallenge = resolve; }), e);
+                    busy = false;
+                    const answer = new Promise(resolve => { resolveChallenge = resolve; });
+                    render();
+                    const result = await guarded(answer, e);
                     if (!alive(e)) return;
                     if (result === 'show') {
                         // Show the engine's legal solution, then restore the recorded position.
@@ -380,7 +382,7 @@
                 memory = TV.tvEmptyMemory(); comment = null; nextAt = 0; render(); launch();
             },
             takeControl() {
-                if (!opened || !chess || control || end()) return false;
+                if (!opened || !chess || control || challenge || end()) return false;
                 halt(); control = true; running = true; error = null; originPly = chess.history().length;
                 comment = null; nextAt = now() + C.CONTROL_REPLY_DELAY_MS; render(); launch(); return true;
             },
@@ -390,9 +392,9 @@
                 if (!state().yourTurn) return false;
                 if (challenge) {
                     const trial = new d.ChessCtor(chess.fen());
-                    const move = playMove(trial, from + to + (promotion === 'q' && !(chess.get(from)?.type === 'p' && /[18]$/.test(to)) ? '' : promotion));
+                    const move = playMove(trial, { from, to, promotion });
                     if (!move) return false;
-                    if (uci(move) !== challenge.line[challenge.step]) { challenge.feedback = 'No és la jugada prevista. Torna-ho a provar!'; render(); return false; }
+                    if (uci(move) !== challenge.line[challenge.step] && !(challenge.step === 2 && trial.in_checkmate())) { challenge.feedback = 'No és la jugada prevista. Torna-ho a provar!'; render(); return false; }
                     playMove(chess, uci(move));
                     last = { from,to,piece:move.piece,color:move.color,byUser:true };
                     challenge.feedback = '';
