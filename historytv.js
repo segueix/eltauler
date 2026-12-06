@@ -81,7 +81,7 @@
         }
         const selected = errors.sort((a,b) => b.loss-a.loss || a.index-b.index).slice(0,5)
             .concat(good.slice(0,2));
-        if (last >= 0 && !selected.some(m => m.index === last)) selected.push({ index:last, kind:'final', line:[] });
+        if (last >= 0 && !selected.some(m => m.index === last)) selected.push({ index:last, kind:'final', line:[], loss:0 });
         return selected.sort((a,b) => a.index-b.index);
     }
     function createPlayer(d) {
