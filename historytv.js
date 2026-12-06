@@ -4,12 +4,88 @@
     else root.ElTaulerHistoryTV = factory(root.ElTaulerStockfishTV);
 })(typeof self !== 'undefined' ? self : this, function (TV) {
     'use strict';
+    const uci = m => m && (m.from + m.to + (m.promotion || ''));
+    function playMove(chess, raw) {
+        try {
+            return typeof raw === 'string' && /^[a-h][1-8][a-h][1-8][qrbn]?$/.test(raw)
+                ? chess.move({ from: raw.slice(0, 2), to: raw.slice(2, 4), promotion: raw[4] || 'q' })
+                : chess.move(raw, { sloppy: true });
+        } catch (_) { return null; }
+    }
+    const positionKey = fen => String(fen || '').split(' ').slice(0, 4).join(' ');
+    // A jeroglífic is two moves by the viewer, with a verified reply in between.
+    // A long PV alone is not evidence that a tactic requires two moves.
+    function exerciseLine(ChessCtor, review, fen) {
+        const board = new ChessCtor(fen);
+        const first = playMove(board, review.bestMoveUci || review.bestMove || review.bestMoveSan);
+        if (!first) return [];
+        const line = [uci(first)];
+        if (board.game_over()) return line;
+        const pv = review.bestPv && review.bestPv.length ? review.bestPv : review.bestMovePv || [];
+        if (pv.length < 3 || (pv[0] !== line[0] && pv[0] !== first.san)) return line;
+        const forced = board.moves().length === 1;
+        const reply = playMove(board, pv[1]);
+        if (!reply || board.game_over()) return line;
+        const second = playMove(board, pv[2]);
+        if (!second) return line;
+        // A forced reply and concrete payoff, or a provable mate in two against every reply.
+        if (forced && (second.captured || board.in_checkmate())) return [line[0], uci(reply), uci(second)];
+        if (board.in_checkmate()) {
+            const afterFirst = new ChessCtor(fen);
+            playMove(afterFirst, line[0]);
+            const replies = afterFirst.moves({ verbose: true });
+            if (replies.length && replies.every(m => {
+                const b = new ChessCtor(afterFirst.fen());
+                playMove(b, uci(m));
+                return b.moves({ verbose: true }).some(move => {
+                    const test = new ChessCtor(b.fen());
+                    playMove(test, uci(move));
+                    return test.in_checkmate();
+                });
+            })) return [line[0], uci(reply), uci(second)];
+        }
+        return line;
+    }
+    function selectReviewMoments(ChessCtor, startFen, moves, color, reviews) {
+        const board = new ChessCtor(startFen), byFen = new Map(), errors = [], good = [];
+        for (const r of reviews || []) {
+            if (!r || !(r.beforeFen || r.fen)) continue;
+            const key = positionKey(r.beforeFen || r.fen);
+            if (!byFen.has(key)) byFen.set(key, []);
+            byFen.get(key).push(r);
+        }
+        let last = -1;
+        for (let i = 0; i < moves.length; i++) {
+            const fen = board.fen(), mover = board.turn();
+            const actual = playMove(board, moves[i]);
+            if (!actual) break;
+            last = i;
+            if (mover !== color) continue;
+            const r = (byFen.get(positionKey(fen)) || []).find(r => {
+                const played = playMove(new ChessCtor(fen), r.playedMoveUci || r.playerMove || r.playerMoveSan);
+                return played && uci(played) === uci(actual);
+            });
+            if (!r) continue;
+            const loss = Number(r.cpLoss ?? r.swing) || 0;
+            const line = exerciseLine(ChessCtor, r, fen);
+            if (['mistake', 'blunder', 'inaccuracy'].includes(r.quality) && loss >= 50 && line.length && line[0] !== uci(actual)) {
+                errors.push({ index: i, kind: line.length === 3 ? 'jeroglific' : 'ho-veus', line, loss });
+            } else if (r.quality === 'excel' && line[0] === uci(actual) && (actual.captured || /[+#]/.test(actual.san) || line.length === 3)) {
+                good.push({ index: i, kind: 'encert', line: [], loss: 0 });
+            }
+        }
+        const selected = errors.sort((a,b) => b.loss-a.loss || a.index-b.index).slice(0,5)
+            .concat(good.slice(0,2));
+        if (last >= 0 && !selected.some(m => m.index === last)) selected.push({ index:last, kind:'final', line:[] });
+        return selected.sort((a,b) => a.index-b.index);
+    }
     function createPlayer(d) {
         const C = TV.TV_CONFIG, now = d.now || Date.now, random = d.random || Math.random;
         const setT = d.setTimeout || setTimeout, clearT = d.clearTimeout || clearTimeout;
         let chess = null, original = [], startFen = null, index = 0, playerColor = 'w', roc = 1200;
         let running = false, busy = false, control = false, opened = false, epoch = 0, error = null;
         let preview = null, last = null, comment = null, memory = TV.tvEmptyMemory();
+        let summaryMode = false, moments = [], challenge = null, resolveChallenge = null;
         let engine = null, caps = null, nextAt = 0, speech = null, ownsSpeech = false, originPly = 0, loads = 0;
         let speed = TV.tvNormalizePrefs(d.loadPrefs ? d.loadPrefs() : {}).speed;
         const timers = new Map(), pending = new Set(), cache = new Map();
@@ -25,8 +101,10 @@
             // gameKey: canvia amb cada partida carregada (la música de fons en tria una de nova).
             return { open: opened, paused: !running, busy, control, playerColor, speed, error, gameKey: loads,
                 index, total: original.length, fen: chess && chess.fen(), preview, last, comment,
-                yourTurn: !!(control && running && !busy && chess && !end() && chess.turn() === playerColor),
-                finished: !!(chess && (end() || (!control && index >= original.length))),
+                summaryMode, momentCount: moments.length, momentNumber: moments.filter(m => m.index < index).length,
+                challenge: challenge ? { kind: challenge.kind, step: challenge.step === 0 ? 1 : 2, feedback: challenge.feedback || '', waiting: !!challenge.waiting } : null,
+                yourTurn: !!(running && !busy && chess && !end() && chess.turn() === playerColor && (control || (challenge && !challenge.waiting))),
+                finished: !!(chess && !challenge && (end() || (!control && index >= original.length))),
                 canUndo: !!(chess && (control ? chess.history().length > originPly : index > 0)),
                 variation: control ? chess.history().slice(originPly) : [] };
         }
@@ -45,8 +123,17 @@
                 Promise.resolve(job).then(value => { pending.delete(cancel); resolve(alive(e) ? value : null); }, cancel);
             });
         }
+        function restoreOriginal(target) {
+            chess = new d.ChessCtor(startFen);
+            index = 0;
+            while (index < target && playMove(chess, original[index])) index++;
+            const m = chess.history({ verbose: true }).slice(-1)[0];
+            last = m ? { from:m.from, to:m.to, piece:m.piece, color:m.color } : null;
+        }
         function halt() {
             epoch++;
+            if (challenge) { challenge = null; restoreOriginal(index); }
+            resolveChallenge = null;
             timers.forEach((resolve, id) => { clearT(id); resolve(false); }); timers.clear();
             Array.from(pending).forEach(cancel => cancel());
             if (engine) engine.cancelAll();
@@ -168,9 +255,85 @@
                 }
             }
         }
+        function summarySay(text, e) {
+            comment = { text, kind: 'summary', fen: chess.fen() };
+            render();
+            const v = voice();
+            if (v && v.isOn()) {
+                ownsSpeech = true;
+                return guarded(v.speak(TV.tvSpeechText(text), { maxWaitMs: TV.tvSpeechMaxWaitMs(text) }), e)
+                    .then(() => { if (alive(e)) ownsSpeech = false; });
+            }
+            return wait(Math.min(5000, Math.max(1500, TV.tvReadingTimeMs(text, tier()))), e);
+        }
+        function finishExercise(result) {
+            if (!challenge || challenge.waiting || !resolveChallenge) return false;
+            challenge.waiting = true;
+            const done = resolveChallenge; resolveChallenge = null; done(result);
+            render(); return true;
+        }
+        async function summaryLoop(e, once) {
+            while (alive(e) && running) {
+                const m = moments.find(item => item.index >= index);
+                if (!m) { running = false; busy = false; render(); return; }
+                const from = index;
+                const was = chess.fen();
+                restoreOriginal(m.index);
+                busy = true;
+                const phase = m.index < 20 ? 'A l’obertura, el desenvolupament i el rei compten molt.'
+                    : chess.board().flat().filter(Boolean).length <= 12
+                        ? 'Som en una posició amb poques peces: cada temps compta.'
+                        : 'Al mig joc, cal mirar tant les amenaces com les peces que es poden activar.';
+                const hook = m.kind === 'final' ? 'Arribem al desenllaç.'
+                    : m.kind === 'encert' ? 'Aquí vas trobar una bona jugada.'
+                        : 'En aquesta posició hi havia una oportunitat que se’t va escapar.';
+                // No routine move narration, even if the moments are adjacent.
+                await summarySay((from === 0 ? 'Benvinguts a la revisió d’El Tauler! ' : was !== chess.fen() ? 'Fem un salt endavant. ' : 'Seguim. ') + phase + ' ' + hook, e);
+                if (!alive(e)) return;
+                if (m.line.length && !once) {
+                    const ask = m.kind === 'jeroglific' ? 'Jeroglífic! Troba dues jugades teves; et mostrarem la resposta del rival.'
+                        : 'Ho veus? Troba una jugada millor.';
+                    await summarySay(ask, e);
+                    if (!alive(e)) return;
+                    challenge = { ...m, step:0, waiting:false, feedback:'' };
+                    busy = false; render();
+                    const result = await guarded(new Promise(resolve => { resolveChallenge = resolve; }), e);
+                    if (!alive(e)) return;
+                    if (result === 'show') {
+                        // Show the engine's legal solution, then restore the recorded position.
+                        restoreOriginal(m.index);
+                        for (const raw of m.line) {
+                            const mv = playMove(chess, raw);
+                            if (!mv) break;
+                            last = { from:mv.from,to:mv.to,piece:mv.piece,color:mv.color };
+                            comment = { text:'La solució: ' + mv.san, kind:'summary', fen:chess.fen() };
+                            render();
+                            if (!await wait(1400,e)) return;
+                        }
+                    }
+                    challenge = null;
+                    restoreOriginal(m.index);
+                    busy = true;
+                    await summarySay(result === 'solved' ? 'Molt bé! Has trobat la jugada. Tornem a la partida.'
+                        : result === 'show' ? 'Aquesta era la variant del motor. Tornem a la partida.'
+                        : 'Continuem amb la partida.', e);
+                    if (!alive(e)) return;
+                }
+                const mv = playMove(chess, original[index]);
+                if (!mv) { error = 'No es pot reproduir aquesta jugada.'; pause(); return; }
+                index++;
+                last = { from:mv.from,to:mv.to,piece:mv.piece,color:mv.color };
+                busy = false;
+                await summarySay(m.kind === 'final' || index >= original.length ? 'I aquí acaba la partida. Gràcies per jugar amb nosaltres!'
+                    : m.kind === 'encert' ? 'Aquesta és la jugada que vas fer. Ben vist!'
+                    : 'A la partida es va jugar ' + mv.san + '. Anem al moment següent.', e);
+                if (!alive(e)) return;
+                if (once || index >= original.length) { running = false; render(); return; }
+            }
+        }
         function launch(once = false) {
             const e = epoch;
-            void loop(e, once).catch(() => {
+            void (summaryMode && !control ? summaryLoop(e, once) : loop(e, once)).catch(() => {
                 if (alive(e)) { error = 'La reproducció s’ha aturat. Pots tornar a prémer Reprodueix.'; pause(); }
             });
         }
@@ -189,6 +352,7 @@
                 halt(); if (engine) engine.destroy(); engine = null; caps = null; cache.clear();
                 opened = true; loads++; original = (spec.moves || []).slice(); startFen = spec.startFen || new d.ChessCtor().fen();
                 playerColor = spec.playerColor === 'b' ? 'b' : 'w'; roc = Number(spec.roc) || 1200;
+                summaryMode = !!spec.summary; moments = summaryMode ? selectReviewMoments(d.ChessCtor,startFen,original,playerColor,spec.reviews) : [];
                 seek(0);
             },
             play() {
@@ -202,9 +366,12 @@
                 halt(); running = true; error = null; nextAt = 0; render(); launch(true);
             },
             seek,
+            setReviews(reviews) { if (summaryMode && !running && !control) { moments = selectReviewMoments(d.ChessCtor,startFen,original,playerColor,reviews); render(); } },
+            showSolution() { return finishExercise('show'); },
+            skipExercise() { return finishExercise('skip'); },
             back() {
                 if (!chess) return;
-                if (!control) { seek(index - 1); return; }
+                if (!control) { seek(summaryMode ? (moments.filter(m => m.index + 1 < index).at(-1)?.index ?? -1) + 1 : index - 1); return; }
                 halt(); running = true; error = null;
                 if (chess.history().length > originPly) chess.undo();
                 while (chess.history().length > originPly && chess.turn() !== playerColor) chess.undo();
@@ -221,6 +388,22 @@
             userMoves(square) { return state().yourTurn ? chess.moves({ square, verbose: true }) : []; },
             userMove(from, to, promotion = 'q') {
                 if (!state().yourTurn) return false;
+                if (challenge) {
+                    const trial = new d.ChessCtor(chess.fen());
+                    const move = playMove(trial, from + to + (promotion === 'q' && !(chess.get(from)?.type === 'p' && /[18]$/.test(to)) ? '' : promotion));
+                    if (!move) return false;
+                    if (uci(move) !== challenge.line[challenge.step]) { challenge.feedback = 'No és la jugada prevista. Torna-ho a provar!'; render(); return false; }
+                    playMove(chess, uci(move));
+                    last = { from,to,piece:move.piece,color:move.color,byUser:true };
+                    challenge.feedback = '';
+                    if (challenge.step === 0 && challenge.line.length === 3) {
+                        const reply = playMove(chess, challenge.line[1]);
+                        if (!reply) return finishExercise('show');
+                        last = { from:reply.from,to:reply.to,piece:reply.piece,color:reply.color };
+                        challenge.step = 2; challenge.feedback = 'Bona primera jugada! Ara troba la segona.'; render(); return true;
+                    }
+                    return finishExercise('solved');
+                }
                 const beforePosition = copy();
                 const move = chess.move({ from, to, promotion });
                 if (!move) return false;
@@ -253,5 +436,5 @@
             }
         };
     }
-    return { createPlayer };
+    return { createPlayer, selectReviewMoments, exerciseLine };
 });
