@@ -6634,6 +6634,11 @@ function showLeagueInterlude(resultText, outcome, info) {
     $('#li-result').text(outcome ? leagueShortResult(outcome, ci) : (resultText || '')).attr('class', `li-result lg-chip ${resultCls}`);
     $('#li-clock').html(resultFinalClockHtml(ci.clock, ci.playerColor, ci.oppName));
     renderLeagueInterludeAccuracy(ci);
+    const reviewEntry = ci.gameId ? findHistoryEntryById(ci.gameId) : null;
+    $('#btn-li-review-tv').toggle(!!reviewEntry).off('click').on('click', () => {
+        hideLeagueInterlude();
+        void openHistoryTvReview(reviewEntry);
+    });
     $('#li-round-num').text(String(round));
     $('#li-label').text('comença en');
     const look = leagueStyleLook(opp.style);
@@ -18062,6 +18067,19 @@ function historyStepForward() {
 function historyStepBack() {
     const p = syncHistoryTvPosition();
     if (p) { clearHistoryTvSelection(); p.back(); }
+}
+async function openHistoryTvReview(entry) {
+    if (!entry || !entry.id) return;
+    stopGameClock();
+    $('#game-screen').removeClass('active').hide();
+    $('#start-screen, #league-screen, #stats-screen, #settings-screen').hide();
+    $('#history-screen').show();
+    navStack = []; navPush('history-screen');
+    initHistoryBoard(); renderGameHistory(); openHistoryEntry(entry);
+    if (!historyEntryIsHydrated(entry)) await ensureHistoryEntryBody(entry);
+    if (!historyReplay || historyReplay.entry !== entry || getCurrentScreen() !== 'history-screen') return;
+    resizeHistoryBoardToViewport();
+    startHistoryPlayback();
 }
 function startHistoryPlayback() {
     const p = syncHistoryTvPosition();
@@ -35333,7 +35351,7 @@ function showAntidoteSummary(resultLabel, finalPrecision, entry) {
     });
     $('#btn-antidote-review').toggle(!!(entry && entry.id)).off('click').on('click', () => {
         modal.hide();
-        openAntidoteGameInHistory(entry);
+        void openHistoryTvReview(entry);
     });
     $('#btn-antidote-again').off('click').on('click', () => {
         modal.hide();
@@ -36950,16 +36968,8 @@ function showPostGameReview(msg, finalPrecision, counts, onClose, options = {}) 
         if (!reviewTvEntry) return;
         if (reviewAutoCloseTimer) { clearTimeout(reviewAutoCloseTimer); reviewAutoCloseTimer = null; }
         if (reviewOpenDelayTimer) { clearTimeout(reviewOpenDelayTimer); reviewOpenDelayTimer = null; }
-        modal.hide(); checkmateOverlay.hide(); stopGameClock();
-        $('#game-screen').removeClass('active').hide();
-        $('#start-screen, #league-screen, #stats-screen, #settings-screen').hide();
-        $('#history-screen').show();
-        navStack = []; navPush('history-screen');
-        initHistoryBoard(); renderGameHistory(); openHistoryEntry(reviewTvEntry);
-        if (!historyEntryIsHydrated(reviewTvEntry)) await ensureHistoryEntryBody(reviewTvEntry);
-        if (!historyReplay || historyReplay.entry !== reviewTvEntry || getCurrentScreen() !== 'history-screen') return;
-        resizeHistoryBoardToViewport();
-        startHistoryPlayback();
+        modal.hide(); checkmateOverlay.hide();
+        await openHistoryTvReview(reviewTvEntry);
     });
 
     const hasMatchErrors = currentGameErrors.length > 0;
