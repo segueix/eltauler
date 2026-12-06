@@ -8,7 +8,7 @@ function parsePosition(command) {
     if (tail) tail.split(' ').forEach(u => game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' }));
     return game;
 }
-function setup({ moves = ['e4', 'e5', 'Nf3', 'Nc6'], color = 'w', voiceOn = false, engineOn = true, startFen, speed = 'quick' } = {}) {
+function setup({ moves = ['e4', 'e5', 'Nf3', 'Nc6'], color = 'w', voiceOn = false, engineOn = true, startFen, speed = 'quick', awardStars } = {}) {
     const voiced = [], frames = [], prefs = { speed };
     const v = { isOn: () => voiceOn, unlock: jest.fn(), prefetch: jest.fn(),
         speak: jest.fn(text => new Promise(resolve => voiced.push({ text, resolve }))), stop: jest.fn() };
@@ -23,7 +23,7 @@ function setup({ moves = ['e4', 'e5', 'Nf3', 'Nc6'], color = 'w', voiceOn = fals
             }), cancelAll: jest.fn(), destroy: jest.fn() };
         engines.push(engine); return engine;
     };
-    const p = H.createPlayer({ ChessCtor: Chess, getVoice: () => v, createEngine,
+    const p = H.createPlayer({ ChessCtor: Chess, getVoice: () => v, createEngine, awardStars,
         render: s => frames.push(JSON.parse(JSON.stringify(s))), now: () => Date.now(), random: () => .5,
         loadPrefs: () => prefs, savePrefs: next => Object.assign(prefs, next) });
     p.load({ moves, playerColor: color, startFen, roc: 1800 });
@@ -211,14 +211,19 @@ describe('revisió interactiva de la partida pròpia', () => {
         expect(H.exerciseLine(Chess, {bestMove:pv[0],bestMovePv:pv}, fen)).toEqual(pv);
     });
     test('el repte accepta la solució, restaura l’original i salta al final', async () => {
-        const {p} = setup();
+        const awardStars = jest.fn(() => true);
+        const {p} = setup({awardStars});
         p.load({moves:['e4','e5','Nf3','Nc6'],playerColor:'w',summary:true,reviews});
         p.play(); await tick(20000);
         expect(p.state().challenge.kind).toBe('ho-veus');
         expect(p.userMove('g1','f3')).toBe(false);
         expect(p.state().fen).toBe(START);
         expect(p.userMove('d2','d4')).toBe(true);
-        await tick(40000);
+        await tick(1);
+        expect(p.state().reward).toEqual({earned:1,amount:1,kind:'ho-veus'});
+        expect(awardStars).toHaveBeenCalledWith(0,1);
+        expect(p.state().sessionStars).toBe(1);
+        await tick(50000);
         expect(p.state().finished).toBe(true);
         expect(p.chess().history()).toEqual(['e4','e5','Nf3','Nc6']);
         expect(p.state().momentCount).toBe(2);
@@ -231,5 +236,34 @@ describe('revisió interactiva de la partida pròpia', () => {
         p.pause(); await tick(10000);
         expect(p.state().challenge).toBeNull();
         expect(p.state().fen).toBe(START);
+    });
+});
+
+describe('estrelles de la revisió', () => {
+    const reviews = [{fen:START,playerMove:'e2e4',bestMove:'d2d4',quality:'mistake',cpLoss:120}];
+    test('una estrella pel Ho veus i tres pel jeroglífic; cap si se salta o es mostra', () => {
+        expect(H.starsFor('ho-veus','solved')).toBe(1);
+        expect(H.starsFor('jeroglific','solved')).toBe(3);
+        expect(H.starsFor('jeroglific','show')).toBe(0);
+        expect(H.starsFor('ho-veus','skip')).toBe(0);
+    });
+    test('no dona estrelles per mirar la solució', async () => {
+        const awardStars = jest.fn(() => true), {p} = setup({awardStars});
+        p.load({moves:['e4','e5'],playerColor:'w',summary:true,reviews});
+        p.play(); await tick(20000);
+        expect(p.showSolution()).toBe(true);
+        await tick(50000);
+        expect(p.state().finished).toBe(true);
+        expect(p.state().sessionStars).toBe(0);
+        expect(awardStars).not.toHaveBeenCalled();
+    });
+    test('no permet acumular estrelles repetint un repte ja premiat', async () => {
+        const awardStars = jest.fn(() => true), {p} = setup({awardStars});
+        p.load({moves:['e4','e5'],playerColor:'w',summary:true,reviews});
+        p.play(); await tick(20000); p.userMove('d2','d4'); await tick(50000);
+        expect(p.state().sessionStars).toBe(1);
+        p.seek(0); p.play(); await tick(20000); p.userMove('d2','d4'); await tick(50000);
+        expect(p.state().sessionStars).toBe(1);
+        expect(awardStars).toHaveBeenCalledTimes(1);
     });
 });
