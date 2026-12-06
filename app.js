@@ -2444,6 +2444,7 @@ function closeReviewCinema(toHistory = false) {
     HISTORY_TV.cinemaAnchor = null; HISTORY_TV.cinema = false;
     document.body.classList.remove('review-cinema-active');
     $('#review-cinema-screen').hide();
+    $('#review-cinema-stage').show();
     if (toHistory) {
         const entry = historyReplay && historyReplay.entry, at = historyReplay && historyReplay.moveIndex;
         $('#history-screen').show();
@@ -6713,10 +6714,14 @@ function showLeagueInterlude(resultText, outcome, info) {
     $('#li-clock').html(resultFinalClockHtml(ci.clock, ci.playerColor, ci.oppName));
     renderLeagueInterludeAccuracy(ci);
     const reviewEntry = ci.gameId ? findHistoryEntryById(ci.gameId) : null;
-    $('#btn-li-review-tv').toggle(!!reviewEntry).off('click').on('click', () => {
-        hideLeagueInterlude();
-        void openHistoryTvReview(reviewEntry);
-    });
+    const reviewButton = document.getElementById('btn-li-review-tv');
+    if (reviewButton) {
+        reviewButton.style.display = reviewEntry ? '' : 'none';
+        reviewButton.onclick = reviewEntry ? () => {
+            hideLeagueInterlude();
+            void openHistoryTvReview(reviewEntry);
+        } : null;
+    }
     $('#li-round-num').text(String(round));
     $('#li-label').text('comença en');
     const look = leagueStyleLook(opp.style);
@@ -18148,7 +18153,7 @@ function historyStepBack() {
 }
 async function openHistoryTvReview(entry) {
     if (!entry || !entry.id || HISTORY_TV.cinema) return;
-    stopGameClock(); stopReviewTts(); stopGameNarration();
+    stopGameClock(); stopReviewTts(); stopGameNarration(); stopHistoryPlayback();
     $('#game-screen').removeClass('active').hide();
     $('#start-screen, #league-screen, #stats-screen, #settings-screen').hide();
     if (!mountReviewCinema()) { $('#start-screen').show(); return; }
@@ -18157,7 +18162,7 @@ async function openHistoryTvReview(entry) {
     $('#review-cinema-title').text('Revisió de la partida');
     $('#review-cinema-moment').text('Preparant els moments clau…');
     $('#review-cinema-stars').text('★ 0 · Total ' + reviewTvStarsTotal());
-    $('#review-cinema-history').hide();
+    $('#review-cinema-history, #review-cinema-stage').hide();
     try {
         if (!historyEntryIsHydrated(entry)) await ensureHistoryEntryBody(entry);
     } catch (_) {
@@ -18166,6 +18171,7 @@ async function openHistoryTvReview(entry) {
     }
     if (!HISTORY_TV.cinema || token !== HISTORY_TV.cinemaToken) return;
     // Carrega el mateix reproductor i tauler sense obrir ni pintar l'historial.
+    $('#review-cinema-stage').show();
     initHistoryBoard(entry);
     applyHistoryEntryBody(entry, getHistoryMoves(entry));
     historyReplay = { entry, game: new Chess(historyInitialFen(entry)), moves: getHistoryMoves(entry),
