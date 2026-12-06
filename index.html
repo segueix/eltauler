@@ -3494,6 +3494,34 @@
         .board-broadcast-caption { font-size:.9rem; line-height:1.45; margin:8px 0; }
         .board-broadcast-caption:empty { display:none; }
         .broadcast-board, .broadcast-board * { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+        /* Sala de revisió: mateixa taula jugable, sense llista, gràfics ni ressenya d'historial. */
+        body.review-cinema-active { overflow:hidden; }
+        #review-cinema-screen { position:fixed; inset:0; z-index:9990; background:#101216; color:#f5f5f5; overflow:auto; padding: max(10px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); box-sizing:border-box; }
+        #review-cinema-screen .review-cinema-header { max-width:1100px; margin:0 auto 8px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+        #review-cinema-screen .review-cinema-title { font-size:clamp(1rem, 3vw, 1.4rem); margin:0; }
+        #review-cinema-screen .review-cinema-meta { color:#bfc2c8; font-size:.86rem; }
+        #review-cinema-stars, #history-tv-stakes { color:#ffd166; font-weight:700; font-variant-numeric:tabular-nums; }
+        #review-cinema-stage { max-width:1100px; margin:auto; }
+        #review-cinema-stage .history-side { display:flex; flex-direction:column; gap:8px; width:100%; min-width:0; max-width: min(94vw, 640px); margin:auto; padding:0; }
+        #review-cinema-stage .history-board { width:min(100%, calc(100dvh - 220px)); min-width:0; max-width:none; margin:0 auto; align-self:center; padding:0; position:relative; }
+        #review-cinema-stage #history-board { width:100%; max-width:none; margin:0; }
+        #review-cinema-stage :is(.history-actions,#history-moves,#review-board-legend,.history-tv-controls,#history-tv-control-note,#history-tv-last-move,#history-tv-status,#history-tv-variation,#history-progress,#history-prev,#history-next) { display:none !important; }
+        #review-cinema-stage .history-controls { margin:0; justify-content:center; gap:6px; }
+        #review-cinema-stage .history-controls .btn { min-height:40px; }
+        #review-cinema-stage #history-play { flex:0 1 auto; max-width:none; }
+        #review-cinema-stage #history-tv-audio { margin:0; }
+        #review-cinema-stage #history-tv-comment, #review-cinema-stage #history-tv-exercise { color:#f5f5f5; background:#20242c; border-color:#3a414c; margin:0; padding:8px 12px; }
+        #review-cinema-stage #history-tv-comment.is-empty { display:none; }
+        #review-cinema-screen.has-challenge #history-tv-comment { display:none; }
+        #review-cinema-screen.has-challenge #history-tv-audio { display:none; }
+        #review-cinema-screen.review-finished #history-play, #review-cinema-screen.review-finished #history-pause { display:none; }
+        #history-tv-reward { position:absolute; z-index:5; left:50%; top:50%; transform:translate(-50%,-50%); pointer-events:none; padding:12px 20px; border-radius:12px; background:rgba(15,18,23,.94); color:#ffd166; font-size:clamp(1.7rem, 8vw, 3.2rem); font-weight:800; white-space:nowrap; box-shadow:0 6px 25px #0008; }
+        #history-tv-exercise-title { margin-right:12px; }
+        @media (orientation:landscape) and (min-width:650px) {
+            #review-cinema-stage .history-side { max-width:none; display:grid; grid-template-columns:minmax(0,min(58vw,calc(100dvh - 85px))) minmax(0,1fr); align-content:center; align-items:start; column-gap:18px; }
+            #review-cinema-stage .history-board { grid-column:1; grid-row:1 / span 8; width:100%; }
+            #review-cinema-stage .history-side > :not(.history-board) { grid-column:2; }
+        }
         .history-tv-controls { margin:8px 0; }
         #history-tv-control { grid-column:1 / -1; }
         #history-tv-audio .sftv-matxa-controls { max-width:100%; }
@@ -8897,6 +8925,16 @@
             </div>
         </div>
    
+        <section id="review-cinema-screen" style="display:none;" aria-labelledby="review-cinema-title">
+            <header class="review-cinema-header">
+                <div><h1 class="review-cinema-title" id="review-cinema-title">Revisió de la partida</h1><div class="review-cinema-meta" id="review-cinema-moment" role="status"></div></div>
+                <span id="review-cinema-stars" aria-live="polite"></span>
+                <button type="button" class="btn btn-secondary" id="review-cinema-exit" aria-label="Surt de la revisió">Surt</button>
+            </header>
+            <div id="review-cinema-stage"></div>
+            <div style="text-align:center;margin:10px auto;"><button class="btn btn-secondary" type="button" id="review-cinema-history" style="display:none;">Veure l’historial</button></div>
+        </section>
+
         <div id="history-screen" class="screen-anim" style="display:none;">
             <div class="stats-header">
                 <div class="app-logo history-logo"><svg class="history-logo-ic" aria-hidden="true"><use href="#ic-history"/></svg></div>
@@ -8964,6 +9002,7 @@
                             <div class="history-side">
                                 <div class="history-board sftv-board-wrap">
                                     <div id="history-board"></div>
+                                    <div id="history-tv-reward" role="status" aria-live="polite" style="display:none;"></div>
                                     <div id="history-tv-promo" class="sftv-promo" role="dialog" aria-label="Tria la peça de la coronació" style="display:none;"></div>
                                 </div>
                                 <div id="review-board-legend" class="review-board-legend" style="display:none;">
@@ -8986,7 +9025,7 @@
                                 <div id="history-tv-audio"></div>
                                 <div id="history-tv-comment" class="sftv-comment is-empty" aria-live="polite"></div>
                                 <div id="history-tv-exercise" class="sftv-comment" style="display:none">
-                                    <strong id="history-tv-exercise-title"></strong>
+                                    <strong id="history-tv-exercise-title"></strong><span id="history-tv-stakes" aria-label="Estrelles del repte"></span>
                                     <div id="history-tv-exercise-feedback" role="status" aria-live="polite"></div>
                                     <div class="history-controls" style="margin-top:8px;flex-wrap:wrap">
                                         <button type="button" class="btn btn-secondary" id="history-tv-solution">Mostra la solució</button>
@@ -10951,11 +10990,11 @@
         })();
     </script>
     <script src="gamebroadcast.js?v=1.1.0"></script>
-    <script src="historytv.js?v=1.0.2"></script>
+    <script src="historytv.js?v=1.0.3"></script>
     <script src="boardexperience.js?v=1.0.7"></script>
     <script src="bulletbank.js?v=1.0.0"></script>
     <script src="bulletpractice.js?v=1.2.6"></script>
-    <script src="app.js?v=1.0.168"></script>
+    <script src="app.js?v=1.0.169"></script>
     <!-- Pas a Remigi lliscant el dit pel mig de la portada (mòbil) -->
     <script src="canviapp.js?v=1.0.0"></script>
 

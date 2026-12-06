@@ -805,6 +805,7 @@ const NAVIGATION_SCREEN_IDS = [
     'guide-screen',
     'sftv-screen',
     'stats-screen',
+    'review-cinema-screen',
     'history-screen',
     'league-screen',
     'catalans-screen',
@@ -930,6 +931,8 @@ function navGoBack() {
         if (typeof stopReviewTts === 'function') stopReviewTts();
         $('#stats-screen').hide();
         $('#start-screen').show();
+    } else if (current === 'review-cinema-screen') {
+        closeReviewCinema();
     } else if (current === 'history-screen') {
         if (typeof stopHistoryPlayback === 'function') stopHistoryPlayback();
         if (typeof stopReviewTts === 'function') stopReviewTts();
@@ -2391,7 +2394,68 @@ function beginReviewTts(rawText, source, presetOverride = null) {
 }
 
 /* ===================== HISTORIAL AMB EL REPRODUCTOR DE TV ===================== */
-const HISTORY_TV = { player: null, voice: null, audio: null, entry: null, selected: null, targets: [], drop: null, promotion: null };
+const HISTORY_TV = { player: null, voice: null, audio: null, entry: null, selected: null, targets: [], drop: null, promotion: null, cinema: false, cinemaAnchor: null, cinemaToken: 0 };
+const REVIEW_TV_STARS_KEY = 'eltauler_review_tv_stars_v1';
+let reviewTvStarsMemory = null;
+function reviewTvStars() {
+    if (reviewTvStarsMemory) return reviewTvStarsMemory;
+    try {
+        const saved = JSON.parse(localStorage.getItem(REVIEW_TV_STARS_KEY) || '{}');
+        reviewTvStarsMemory = saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+    } catch (_) { reviewTvStarsMemory = {}; }
+    return reviewTvStarsMemory;
+}
+function reviewTvStarsTotal() {
+    return Object.values(reviewTvStars()).reduce((sum, n) => sum + (n === 1 || n === 3 ? n : 0), 0);
+}
+function creditReviewTvStars(index, amount) {
+    const entry = HISTORY_TV.entry;
+    if (!entry || !entry.id || ![1, 3].includes(amount)) return false;
+    const ledger = reviewTvStars(), key = String(entry.id) + ':' + index;
+    if (Object.prototype.hasOwnProperty.call(ledger, key)) return false;
+    ledger[key] = amount;
+    try { localStorage.setItem(REVIEW_TV_STARS_KEY, JSON.stringify(ledger)); } catch (_) {}
+    return true;
+}
+function mountReviewCinema() {
+    const side = document.querySelector('#history-screen .history-side');
+    const host = document.getElementById('review-cinema-stage');
+    if (!side || !host) return false;
+    HISTORY_TV.cinemaAnchor = document.createComment('history-tv-origin');
+    side.parentNode.insertBefore(HISTORY_TV.cinemaAnchor, side);
+    host.appendChild(side);
+    HISTORY_TV.cinema = true;
+    $('#history-screen').hide();
+    $('#review-cinema-screen').removeClass('has-challenge has-reward review-finished').show();
+    $('#history-tv-comment, #history-tv-exercise-feedback').empty();
+    $('#history-tv-exercise, #history-tv-reward').hide();
+    document.body.classList.add('review-cinema-active');
+    $('#review-cinema-exit').off('click').on('click', () => { closeReviewCinema(); navStack.pop(); });
+    $('#review-cinema-history').off('click').on('click', () => { closeReviewCinema(true); navStack.pop(); navPush('history-screen'); });
+    return true;
+}
+function closeReviewCinema(toHistory = false) {
+    if (!HISTORY_TV.cinema) return;
+    HISTORY_TV.cinemaToken++;
+    closeHistoryTv();
+    const side = document.querySelector('#review-cinema-stage .history-side');
+    const anchor = HISTORY_TV.cinemaAnchor;
+    if (side && anchor && anchor.parentNode) anchor.parentNode.replaceChild(side, anchor);
+    HISTORY_TV.cinemaAnchor = null; HISTORY_TV.cinema = false;
+    document.body.classList.remove('review-cinema-active');
+    $('#review-cinema-screen').hide();
+    $('#review-cinema-stage').show();
+    if (toHistory) {
+        const entry = historyReplay && historyReplay.entry, at = historyReplay && historyReplay.moveIndex;
+        $('#history-screen').show();
+        renderGameHistory();
+        if (entry) {
+            openHistoryEntry(entry);
+            if (at && HISTORY_TV.player) HISTORY_TV.player.seek(at);
+        }
+        resizeHistoryBoardToViewport();
+    } else { $('#start-screen').show(); }
+}
 function historyTvPrefs(changes) {
     let prefs = {};
     try { prefs = JSON.parse(localStorage.getItem('eltauler_history_tv')) || {}; } catch (e) {}
@@ -2445,11 +2509,11 @@ function ensureHistoryTv() {
         host: document.getElementById('history-tv-audio'), getVoice: () => HISTORY_TV.voice,
         getState: () => HISTORY_TV.player ? HISTORY_TV.player.state() : {},
         loadPrefs: () => historyTvPrefs(), savePrefs: historyTvPrefs,
-        visible: () => getCurrentScreen() === 'history-screen',
+        visible: () => ['history-screen','review-cinema-screen'].includes(getCurrentScreen()),
         beforeVoice: () => { stopReviewTts(); stopGameNarration(); }
     });
     HISTORY_TV.audio.bind();
-    HISTORY_TV.player = H.createPlayer({ ChessCtor: Chess, getVoice: () => HISTORY_TV.voice,
+    HISTORY_TV.player = H.createPlayer({ ChessCtor: Chess, getVoice: () => HISTORY_TV.voice, awardStars: creditReviewTvStars,
         createEngine: () => TV.createTvEngine({ createWorker: () => new Worker(STOCKFISH_URL) }),
         loadPrefs: () => historyTvPrefs(), savePrefs: historyTvPrefs,
         render: (s, chess) => {
@@ -2470,6 +2534,14 @@ function ensureHistoryTv() {
             $('#history-tv-exercise').toggle(!!s.challenge);
             $('#history-tv-exercise-title').text(s.challenge ? (s.challenge.kind === 'jeroglific' ? 'Jeroglífic · jugada ' + s.challenge.step + ' de 2' : 'Ho veus? · una jugada') : '');
             $('#history-tv-exercise-feedback').text(s.challenge ? s.challenge.feedback : '');
+            $('#review-cinema-stars').text('★ ' + s.sessionStars + ' · Total ' + reviewTvStarsTotal());
+            $('#review-cinema-moment').text(s.finished && s.paused ? 'Revisió acabada' : 'Moment ' + Math.min(s.momentCount, s.momentNumber + 1) + ' de ' + s.momentCount);
+            $('#review-cinema-history').toggle(!!(s.finished && s.paused));
+            $('#review-cinema-screen').toggleClass('has-challenge', !!s.challenge).toggleClass('has-reward', !!s.reward);
+            $('#history-tv-reward').toggle(!!s.reward).text(s.reward ? (s.reward.earned ? '★'.repeat(s.reward.earned) + '  +' + s.reward.earned : 'Ja resolt') : '');
+            $('#history-tv-stakes').text(s.challenge ? (s.challenge.kind === 'jeroglific' ? '★★★' : '★') : '');
+            $('#history-tv-reward').attr('aria-label', s.reward && s.reward.earned ? s.reward.earned + (s.reward.earned === 1 ? ' estrella guanyada' : ' estrelles guanyades') : '');
+            $('#review-cinema-screen').toggleClass('review-finished', !!(s.finished && s.paused));
             $('#history-tv-solution, #history-tv-skip').prop('disabled', !s.challenge || s.challenge.waiting);
             $('#history-tv-control-note').text(s.challenge ? 'Mou les teves peces al tauler per resoldre el repte.' : s.control
                 ? 'Variant de prova: mous ' + color + '. ' + (s.yourTurn ? 'Toca una peça i el destí, o arrossega-la.' : s.finished ? 'Variant acabada.' : 'Stockfish respon amb l’altre color.')
@@ -2508,8 +2580,10 @@ function ensureHistoryTv() {
         if (pending && piece && HISTORY_TV.player.state().fen === pending.fen) HISTORY_TV.player.userMove(pending.from, pending.to, piece);
         historyTvHighlights();
     });
-    document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && HISTORY_TV.promotion) { clearHistoryTvSelection(); historyTvHighlights(); } });
-    window.addEventListener('resize', () => { if (historyBoard && getCurrentScreen() === 'history-screen') { historyBoard.resize(); historyTvHighlights(); } });
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && HISTORY_TV.promotion) { clearHistoryTvSelection(); historyTvHighlights(); }
+        else if (ev.key === 'Escape' && HISTORY_TV.cinema) { ev.preventDefault(); closeReviewCinema(); navStack.pop(); }
+    });
+    window.addEventListener('resize', () => { if (historyBoard && ['history-screen','review-cinema-screen'].includes(getCurrentScreen())) { resizeHistoryBoardToViewport(); historyTvHighlights(); } });
     window.addEventListener('pagehide', closeHistoryTv);
     HISTORY_TV.audio.render();
     return HISTORY_TV.player;
@@ -2637,7 +2711,7 @@ function initGameNarration() {
     initBoardExperience();
     const screen = document.getElementById('history-screen');
     if (screen) new MutationObserver(() => {
-        if (getCurrentScreen() !== 'history-screen' && HISTORY_TV.player && HISTORY_TV.player.state().open) closeHistoryTv();
+        if (!HISTORY_TV.cinema && getCurrentScreen() !== 'history-screen' && HISTORY_TV.player && HISTORY_TV.player.state().open) closeHistoryTv();
     }).observe(screen, { attributes: true, attributeFilter: ['class', 'style'] });
     document.addEventListener('visibilitychange', () => { if (document.hidden) { stopGameNarration(); stopHistoryPlayback(); stopTvPlayback(); stopAntidoteVoice(); } });
     window.addEventListener('pagehide', () => { stopGameNarration(); stopHistoryPlayback(); stopTvPlayback(); stopAntidoteVoice(); });
@@ -3053,8 +3127,13 @@ function resizeTvBoardToViewport() {
 function resizeHistoryBoardToViewport() {
     const historyScreen = document.getElementById('history-screen');
     if (!historyScreen || !historyBoard) return;
-    const isVisible = (historyScreen.style.display !== 'none') && (historyScreen.offsetParent !== null);
+    const isVisible = HISTORY_TV.cinema || ((historyScreen.style.display !== 'none') && (historyScreen.offsetParent !== null));
     if (!isVisible) return;
+    if (HISTORY_TV.cinema) {
+        historyBoard.resize();
+        historyTvHighlights();
+        return;
+    }
     if (typeof historyBoard.resize === 'function') historyBoard.resize();
     // resize() reconstrueix les caselles i esborra els ressaltats: els reapliquem
     // perquè el vermell/verd del moment clau no desapareguin després d'un resize.
@@ -6635,10 +6714,14 @@ function showLeagueInterlude(resultText, outcome, info) {
     $('#li-clock').html(resultFinalClockHtml(ci.clock, ci.playerColor, ci.oppName));
     renderLeagueInterludeAccuracy(ci);
     const reviewEntry = ci.gameId ? findHistoryEntryById(ci.gameId) : null;
-    $('#btn-li-review-tv').toggle(!!reviewEntry).off('click').on('click', () => {
-        hideLeagueInterlude();
-        void openHistoryTvReview(reviewEntry);
-    });
+    const reviewButton = document.getElementById('btn-li-review-tv');
+    if (reviewButton) {
+        reviewButton.style.display = reviewEntry ? '' : 'none';
+        reviewButton.onclick = reviewEntry ? () => {
+            hideLeagueInterlude();
+            void openHistoryTvReview(reviewEntry);
+        } : null;
+    }
     $('#li-round-num').text(String(round));
     $('#li-label').text('comença en');
     const look = leagueStyleLook(opp.style);
@@ -18069,15 +18152,32 @@ function historyStepBack() {
     if (p) { clearHistoryTvSelection(); p.back(); }
 }
 async function openHistoryTvReview(entry) {
-    if (!entry || !entry.id) return;
-    stopGameClock();
+    if (!entry || !entry.id || HISTORY_TV.cinema) return;
+    stopGameClock(); stopReviewTts(); stopGameNarration(); stopHistoryPlayback();
     $('#game-screen').removeClass('active').hide();
     $('#start-screen, #league-screen, #stats-screen, #settings-screen').hide();
-    $('#history-screen').show();
-    navStack = []; navPush('history-screen');
-    initHistoryBoard(); renderGameHistory(); openHistoryEntry(entry);
-    if (!historyEntryIsHydrated(entry)) await ensureHistoryEntryBody(entry);
-    if (!historyReplay || historyReplay.entry !== entry || getCurrentScreen() !== 'history-screen') return;
+    if (!mountReviewCinema()) { $('#start-screen').show(); return; }
+    navStack = []; navPush('review-cinema-screen');
+    const token = ++HISTORY_TV.cinemaToken;
+    $('#review-cinema-title').text('Revisió de la partida');
+    $('#review-cinema-moment').text('Preparant els moments clau…');
+    $('#review-cinema-stars').text('★ 0 · Total ' + reviewTvStarsTotal());
+    $('#review-cinema-history, #review-cinema-stage').hide();
+    try {
+        if (!historyEntryIsHydrated(entry)) await ensureHistoryEntryBody(entry);
+    } catch (_) {
+        if (HISTORY_TV.cinema && token === HISTORY_TV.cinemaToken) $('#review-cinema-moment').text('No s’ha pogut carregar la partida.');
+        return;
+    }
+    if (!HISTORY_TV.cinema || token !== HISTORY_TV.cinemaToken) return;
+    // Carrega el mateix reproductor i tauler sense obrir ni pintar l'historial.
+    $('#review-cinema-stage').show();
+    initHistoryBoard(entry);
+    applyHistoryEntryBody(entry, getHistoryMoves(entry));
+    historyReplay = { entry, game: new Chess(historyInitialFen(entry)), moves: getHistoryMoves(entry),
+        moveIndex: 0, lastMove: null, timer: null, isPlaying: false };
+    activeReviewHighlight = null;
+    loadHistoryTv(entry);
     resizeHistoryBoardToViewport();
     startHistoryPlayback();
 }
@@ -26716,7 +26816,11 @@ function setupEvents() {
             });
     });
 
-    $('#history-play').off('click').on('click', () => { startHistoryPlayback(); });
+    $('#history-play').off('click').on('click', () => {
+        if (!HISTORY_TV.cinema && historyReplay && historyReplay.entry && !historyEntryIsImported(historyReplay.entry)) {
+            void openHistoryTvReview(historyReplay.entry);
+        } else startHistoryPlayback();
+    });
     $('#history-pause').off('click').on('click', () => { stopHistoryPlayback(); });
     $('#history-prev').off('click').on('click', () => { historyStepBack(); });
     $('#history-next').off('click').on('click', () => { historyStepForward(); });
@@ -37198,6 +37302,7 @@ function returnToMainMenuImmediate() {
 // Torna a la pàgina principal des de qualsevol pantalla (també amaga les
 // pantalles que returnToMainMenuImmediate no gestiona).
 function goToHomeScreen() {
+    if (HISTORY_TV.cinema) closeReviewCinema();
     $('#hg-history-screen').hide();
     $('#opening-screen').hide();
     $('#history-screen').hide();

@@ -84,6 +84,9 @@
         if (last >= 0 && !selected.some(m => m.index === last)) selected.push({ index:last, kind:'final', line:[], loss:0 });
         return selected.sort((a,b) => a.index-b.index);
     }
+    function starsFor(kind, result) {
+        return result === 'solved' ? (kind === 'jeroglific' ? 3 : kind === 'ho-veus' ? 1 : 0) : 0;
+    }
     function createPlayer(d) {
         const C = TV.TV_CONFIG, now = d.now || Date.now, random = d.random || Math.random;
         const setT = d.setTimeout || setTimeout, clearT = d.clearTimeout || clearTimeout;
@@ -91,6 +94,7 @@
         let running = false, busy = false, control = false, opened = false, epoch = 0, error = null;
         let preview = null, last = null, comment = null, memory = TV.tvEmptyMemory();
         let summaryMode = false, moments = [], challenge = null, resolveChallenge = null;
+        let sessionStars = 0, reward = null, credited = new Set();
         let engine = null, caps = null, nextAt = 0, speech = null, ownsSpeech = false, originPly = 0, loads = 0;
         let speed = TV.tvNormalizePrefs(d.loadPrefs ? d.loadPrefs() : {}).speed;
         const timers = new Map(), pending = new Set(), cache = new Map();
@@ -107,6 +111,7 @@
             return { open: opened, paused: !running, busy, control, playerColor, speed, error, gameKey: loads,
                 index, total: original.length, fen: chess && chess.fen(), preview, last, comment,
                 summaryMode, momentCount: moments.length, momentNumber: moments.filter(m => m.index < index).length,
+                sessionStars, reward,
                 challenge: challenge ? { kind: challenge.kind, step: challenge.step === 0 ? 1 : 2, feedback: challenge.feedback || '', waiting: !!challenge.waiting } : null,
                 yourTurn: !!(running && !busy && chess && !end() && chess.turn() === playerColor && (control || (challenge && !challenge.waiting))),
                 finished: !!(chess && !challenge && (end() || (!control && index >= original.length))),
@@ -137,8 +142,8 @@
         }
         function halt() {
             epoch++;
-            if (challenge) { challenge = null; restoreOriginal(index); comment = null; }
-            resolveChallenge = null;
+            if (challenge || reward) { challenge = null; restoreOriginal(index); comment = null; }
+            resolveChallenge = null; reward = null;
             timers.forEach((resolve, id) => { clearT(id); resolve(false); }); timers.clear();
             Array.from(pending).forEach(cancel => cancel());
             if (engine) engine.cancelAll();
@@ -326,9 +331,26 @@
                         }
                     }
                     challenge = null;
-                    restoreOriginal(m.index);
                     busy = true;
-                    await summarySay(result === 'solved' ? 'Molt bé! Has trobat la jugada. Tornem a la partida.'
+                    const amount = starsFor(m.kind, result);
+                    let earned = 0;
+                    if (amount && !credited.has(m.index)) {
+                        credited.add(m.index);
+                        earned = amount;
+                        if (d.awardStars) {
+                            try { earned = d.awardStars(m.index, amount) === false ? 0 : amount; } catch (_) {}
+                        }
+                        sessionStars += earned;
+                    }
+                    if (result === 'solved') {
+                        reward = { earned, amount, kind: m.kind };
+                        await summarySay(earned ? (earned === 1 ? 'Molt bé! Guanyes una estrella.' : 'Fantàstic! Guanyes tres estrelles.')
+                            : 'Molt bé! Aquest repte ja estava resolt.', e);
+                        if (!alive(e) || !await wait(1800, e)) return;
+                        reward = null;
+                    }
+                    restoreOriginal(m.index);
+                    await summarySay(result === 'solved' ? 'Tornem a la partida.'
                         : result === 'show' ? 'Aquesta era la variant del motor. Tornem a la partida.'
                         : 'Continuem amb la partida.', e);
                     if (!alive(e)) return;
@@ -338,7 +360,7 @@
                 index++;
                 last = { from:mv.from,to:mv.to,piece:mv.piece,color:mv.color };
                 busy = false;
-                await summarySay(m.kind === 'final' || index >= original.length ? 'I aquí acaba la partida. Gràcies per jugar amb nosaltres!'
+                await summarySay(m.kind === 'final' || index >= original.length ? 'I aquí acaba la partida. Has guanyat ' + sessionStars + (sessionStars === 1 ? ' estrella.' : ' estrelles.') + ' Gràcies per jugar amb nosaltres!'
                     : m.kind === 'encert' ? 'Aquesta és la jugada que vas fer. Ben vist!'
                     : 'A la partida es va jugar ' + mv.san + '. Anem al moment següent.', e);
                 if (!alive(e)) return;
@@ -367,6 +389,7 @@
                 opened = true; loads++; original = (spec.moves || []).slice(); startFen = spec.startFen || new d.ChessCtor().fen();
                 playerColor = spec.playerColor === 'b' ? 'b' : 'w'; roc = Number(spec.roc) || 1200;
                 summaryMode = !!spec.summary; moments = summaryMode ? selectReviewMoments(d.ChessCtor,startFen,original,playerColor,spec.reviews) : [];
+                sessionStars = 0; reward = null; credited = new Set();
                 seek(0);
             },
             play() {
@@ -450,5 +473,5 @@
             }
         };
     }
-    return { createPlayer, selectReviewMoments, exerciseLine };
+    return { createPlayer, selectReviewMoments, exerciseLine, starsFor };
 });
