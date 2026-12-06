@@ -8985,6 +8985,14 @@
                                 <div id="history-tv-status" class="sftv-status" role="status"></div>
                                 <div id="history-tv-audio"></div>
                                 <div id="history-tv-comment" class="sftv-comment is-empty" aria-live="polite"></div>
+                                <div id="history-tv-exercise" class="sftv-comment" style="display:none">
+                                    <strong id="history-tv-exercise-title"></strong>
+                                    <div id="history-tv-exercise-feedback" role="status" aria-live="polite"></div>
+                                    <div class="history-controls" style="margin-top:8px;flex-wrap:wrap">
+                                        <button type="button" class="btn btn-secondary" id="history-tv-solution">Mostra la solució</button>
+                                        <button type="button" class="btn btn-secondary" id="history-tv-skip">Continua</button>
+                                    </div>
+                                </div>
                                 <div id="history-tv-variation" class="sftv-moves" hidden></div>
                                 <div class="history-progress" id="history-progress">0/0</div>
                                 <!-- Transcripció clicable: toca una jugada per veure-la al tauler (queda marcada) -->
@@ -9432,6 +9440,7 @@
                     </div>
                 </div>
                 <div class="li-actions">
+                    <button class="btn btn-secondary" id="btn-li-review-tv" type="button" style="display:none">Revisa a la TV</button>
                     <button class="btn btn-primary" id="btn-li-play" type="button">Juga ara</button>
                     <button class="btn btn-secondary" id="btn-li-home" type="button"><svg class="btn-ic" aria-hidden="true"><use href="#ic-home"/></svg>Inici</button>
                 </div>
@@ -9586,6 +9595,7 @@
                     <button class="btn btn-primary" id="btn-review-again" style="display:none;"><svg class="btn-ic" aria-hidden="true"><use href="#ic-repeat"/></svg>Tornar a jugar</button>
                     <button class="btn btn-secondary" id="btn-review-tria" style="display:none;"><svg class="btn-ic" aria-hidden="true"><use href="#ic-shuffle"/></svg>Tres camins</button>
                     <button class="btn btn-secondary" id="btn-review-errors"><svg class="btn-ic" aria-hidden="true"><use href="#ic-search"/></svg>Revisar errors</button>
+                    <button class="btn btn-primary" id="btn-review-tv" style="display:none"><svg class="btn-ic" aria-hidden="true"><use href="#ic-play"/></svg> Revisa la partida a la TV</button>
                     <button class="btn btn-secondary" id="btn-review-hieroglyphic"><svg class="hg-ic" aria-hidden="true"><use href="#ic-puzzle-piece"/></svg> Desxifra el teu error</button>
                     <button class="btn btn-secondary" id="btn-review-stats"><svg class="btn-ic" aria-hidden="true"><use href="#ic-stats"/></svg>Veure evolució</button>
                 </div>

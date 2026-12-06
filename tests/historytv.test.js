@@ -178,3 +178,58 @@ describe('cancel·lació i propietat dels recursos', () => {
         expect(cells[2].classes.has('sftv-preview')).toBe(true);
     });
 });
+
+describe('revisió interactiva de la partida pròpia', () => {
+    const reviews = [{ fen: START, playerMove:'e2e4', bestMove:'d2d4', quality:'mistake', cpLoss:120,
+        bestMovePv:['d2d4','d7d5','c2c4'] }];
+    test('una PV llarga ordinària no és un jeroglífic i no mostra els torns rutinaris', () => {
+        expect(H.selectReviewMoments(Chess, START, ['e4','e5','Nf3','Nc6'], 'w', reviews))
+            .toEqual([{index:0,kind:'ho-veus',line:['d2d4'],loss:120},{index:3,kind:'final',line:[],loss:0}]);
+    });
+    test('només selecciona errades reals del color analitzat', () => {
+        expect(H.selectReviewMoments(Chess, START, ['e4','e5'], 'b', reviews).map(m => m.kind)).toEqual(['final']);
+        expect(H.selectReviewMoments(Chess, START, ['d4','d5'], 'w', reviews).map(m => m.kind)).toEqual(['final']);
+    });
+    test('una variant de mat en dues jugades verificat es converteix en jeroglífic', () => {
+        // Cerca una línia de mat en dos en una posició KQK, per no dependre d’una notació inventada.
+        const fen = 'k7/8/1K6/8/3Q4/8/8/8 w - - 0 1';
+        const start = new Chess(fen);
+        let found = null;
+        for (const first of start.moves({verbose:true})) {
+            const b = new Chess(fen); b.move(first);
+            const replies = b.moves({verbose:true});
+            if (!replies.length) continue;
+            const mates = replies.map(reply => {
+                const c = new Chess(b.fen()); c.move(reply);
+                const mate = c.moves({verbose:true}).find(m => { const t = new Chess(c.fen()); t.move(m); return t.in_checkmate(); });
+                return mate ? [reply, mate] : null;
+            });
+            if (mates.every(Boolean)) { found = [first, ...mates[0]]; break; }
+        }
+        expect(found).not.toBeNull();
+        const pv = found.map(m => m.from+m.to+(m.promotion||''));
+        expect(H.exerciseLine(Chess, {bestMove:pv[0],bestMovePv:pv}, fen)).toEqual(pv);
+    });
+    test('el repte accepta la solució, restaura l’original i salta al final', async () => {
+        const {p} = setup();
+        p.load({moves:['e4','e5','Nf3','Nc6'],playerColor:'w',summary:true,reviews});
+        p.play(); await tick(20000);
+        expect(p.state().challenge.kind).toBe('ho-veus');
+        expect(p.userMove('g1','f3')).toBe(false);
+        expect(p.state().fen).toBe(START);
+        expect(p.userMove('d2','d4')).toBe(true);
+        await tick(40000);
+        expect(p.state().finished).toBe(true);
+        expect(p.chess().history()).toEqual(['e4','e5','Nf3','Nc6']);
+        expect(p.state().momentCount).toBe(2);
+    });
+    test('pausar un repte no deixa una variant a la partida original', async () => {
+        const {p} = setup();
+        p.load({moves:['e4','e5'],playerColor:'w',summary:true,reviews});
+        p.play(); await tick(20000);
+        expect(p.state().challenge).not.toBeNull();
+        p.pause(); await tick(10000);
+        expect(p.state().challenge).toBeNull();
+        expect(p.state().fen).toBe(START);
+    });
+});
