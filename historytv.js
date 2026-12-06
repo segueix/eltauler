@@ -30,6 +30,11 @@
         if (!second) return line;
         // A forced reply and concrete payoff, or a provable mate in two against every reply.
         if (forced && (second.captured || board.in_checkmate())) return [line[0], uci(reply), uci(second)];
+        // Escac intermedi i guany d'una peça en la resposta del motor: una
+        // variant tàctica concreta, no una afirmació que totes les rèpliques
+        // possibles siguin iguals.
+        if (first.san.includes('+') && second.captured && second.captured !== 'p')
+            return [line[0], uci(reply), uci(second)];
         if (board.in_checkmate()) {
             const afterFirst = new ChessCtor(fen);
             playMove(afterFirst, line[0]);
@@ -280,18 +285,25 @@
                 const was = chess.fen();
                 restoreOriginal(m.index);
                 busy = true;
-                const phase = m.index < 20 ? 'A l’obertura, el desenvolupament i el rei compten molt.'
-                    : chess.board().flat().filter(Boolean).length <= 12
-                        ? 'Som en una posició amb poques peces: cada temps compta.'
-                        : 'Al mig joc, cal mirar tant les amenaces com les peces que es poden activar.';
+                const pieces = chess.board().flat().filter(Boolean);
+                const values = { p:1, n:3, b:3, r:5, q:9, k:0 };
+                const material = pieces.reduce((n, p) => n + (p.color === playerColor ? 1 : -1) * values[p.type], 0);
+                const phase = chess.in_check() ? 'El rei del jugador que mou està en escac. La seguretat és prioritària.'
+                    : material >= 3 ? 'Tens avantatge de material, però encara cal convertir-lo en una bona posició.'
+                    : material <= -3 ? 'El rival té avantatge de material. Una bona decisió aquí pot ser molt important.'
+                    : pieces.length <= 12 ? 'Queden poques peces i el material està força equilibrat. Cada temps compta.'
+                    : m.index < 20 ? 'Som encara a l’obertura. Les peces i la seguretat del rei compten molt.'
+                    : 'El material està força equilibrat. Mirem com es poden activar les peces.';
                 const hook = m.kind === 'final' ? 'Arribem al desenllaç.'
                     : m.kind === 'encert' ? 'Aquí vas trobar una bona jugada.'
                         : 'En aquesta posició hi havia una oportunitat que se’t va escapar.';
                 // No routine move narration, even if the moments are adjacent.
-                await summarySay((from === 0 ? 'Benvinguts a la revisió d’El Tauler! ' : was !== chess.fen() ? 'Fem un salt endavant. ' : 'Seguim. ') + phase + ' ' + hook, e);
+                await summarySay((from === 0 ? 'Benvinguts a la revisió d’El Tauler! ' : was !== chess.fen() ? 'Fem un salt endavant. ' : 'Seguim. ') + phase, e);
+                if (!alive(e)) return;
+                await summarySay(hook, e);
                 if (!alive(e)) return;
                 if (m.line.length && !once) {
-                    const ask = m.kind === 'jeroglific' ? 'Jeroglífic! Troba dues jugades teves; et mostrarem la resposta del rival.'
+                    const ask = m.kind === 'jeroglific' ? 'Jeroglífic! Troba dues jugades teves; entre les dues veurem una resposta del motor.'
                         : 'Ho veus? Troba una jugada millor.';
                     await summarySay(ask, e);
                     if (!alive(e)) return;
