@@ -81,6 +81,9 @@ jobs:
       - name: Afegeix l'accés a El Tauler dins Remigi
         run: python site/scripts/inject-tauler-link-remigi.py remigi-src/apps/web/src/screens/GameScreen.tsx
 
+      - name: Instal·la FFmpeg i les fonts del vídeo
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+
       - name: Compila Remigi per eltauler.cat/remigi
         working-directory: remigi-src
         env:
