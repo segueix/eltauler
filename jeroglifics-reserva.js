@@ -7,6 +7,99 @@
 // >>> RESERVA (generat) >>>
 const RESERVE = [
  {
+  "fen": "8/R7/8/4Q3/5p2/5k2/1PK5/8 w - - 4 52",
+  "solutionMoves": [
+   "a7g7",
+   "e5f4",
+   "g7e7"
+  ],
+  "replyMoves": [
+   "f3f2",
+   "f2e1"
+  ],
+  "stepAlternatives": [],
+  "stepEvals": [],
+  "stepPvs": [],
+  "conclusion": {
+   "version": 1,
+   "fen": "8/R7/8/4Q3/5p2/5k2/1PK5/8 w - - 4 52",
+   "line": [
+    "a7g7",
+    "f3f2",
+    "e5f4",
+    "f2e1",
+    "g7e7"
+   ],
+   "finalFen": "8/4R3/8/8/5Q2/8/1PK5/4k3 b - - 2 54",
+   "kind": "mate",
+   "finalSan": "Re7#",
+   "gain": null,
+   "checkedReplies": 0,
+   "checkedAlternatives": 45,
+   "explanation": "Re7# culmina un mat forçat en tres jugades, demostrat comprovant totes les defenses legals.",
+   "uniqueness": "Una única primera jugada força mat en tres; s’han comprovat exhaustivament les defenses possibles.",
+   "alternativeSan": null,
+   "alternativeLine": [],
+   "alternativeEval": null,
+   "minDepth": 0,
+   "requestedDepth": 0,
+   "sacrifices": [],
+   "proofMethod": "exhaustive_mate_tree",
+   "proofNodes": 56158
+  },
+  "id": "hgr_8R784Q35p25k21PK58w",
+  "source": "reserve",
+  "sideToMove": "w",
+  "line": [
+   "a7g7",
+   "f3f2",
+   "e5f4",
+   "f2e1",
+   "g7e7"
+  ],
+  "sanLine": [
+   "Rg7",
+   "Kf2",
+   "Qxf4+",
+   "Ke1",
+   "Re7#"
+  ],
+  "bestMove": "a7g7",
+  "bestMoveSan": "Rg7",
+  "finalType": "mate",
+  "finalMotif": "mate",
+  "finalMotifs": [
+   "mate"
+  ],
+  "theme": "mate",
+  "tacticKind": "escac i mat",
+  "difficulty": 75,
+  "difficultyPercent": 75,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "playerMove": null,
+  "origin": "stockfish19_lozza3_mate3",
+  "sourceGameId": null,
+  "sourceFen": "8/R7/8/4Q3/5p2/5k2/1PK5/8 w - - 4 52",
+  "sourceMoveNumber": 52,
+  "adaptationNote": null,
+  "pv": [
+   "a7g7",
+   "f3f2",
+   "e5f4",
+   "f2e1",
+   "g7e7"
+  ],
+  "evalBefore": null,
+  "ratingEstimate": null,
+  "createdAt": 0,
+  "updatedAt": 0,
+  "publishedAt": 1797455665971
+ },
+ {
   "id": "hgr_b4k22Q54p1p11p3nB12pP2P12P4q1P2KP28w",
   "createdAt": 0,
   "updatedAt": 0,
