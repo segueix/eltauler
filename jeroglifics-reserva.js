@@ -7,6 +7,314 @@
 // >>> RESERVA (generat) >>>
 const RESERVE = [
  {
+  "id": "hgr_3k47n1p1P4P1p56q12P1R2p1PQ3p15RK1b",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "source": "reserve",
+  "fen": "3k4/7n/1p1P4/P1p5/6q1/2P1R2p/1PQ3p1/5RK1 b - - 1 39",
+  "sideToMove": "b",
+  "line": [
+   "h3h2",
+   "g1h2",
+   "g2f1q",
+   "e3e8",
+   "d8e8"
+  ],
+  "sanLine": [
+   "h2+",
+   "Kxh2",
+   "gxf1=Q",
+   "Re8+",
+   "Kxe8"
+  ],
+  "finalType": "major_win",
+  "difficulty": 32,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "bestMove": "h3h2",
+  "bestMoveSan": "h2+",
+  "solutionMoves": [
+   "h3h2",
+   "g2f1q",
+   "d8e8"
+  ],
+  "replyMoves": [
+   "g1h2",
+   "e3e8"
+  ],
+  "theme": "major_win",
+  "tacticKind": "guany de dama o torre",
+  "playerMove": null,
+  "conclusion": {
+   "version": 1,
+   "fen": "3k4/7n/1p1P4/P1p5/6q1/2P1R2p/1PQ3p1/5RK1 b - - 1 39",
+   "line": [
+    "h3h2",
+    "g1h2",
+    "g2f1q",
+    "e3e8",
+    "d8e8"
+   ],
+   "finalFen": "4k3/7n/1p1P4/P1p5/6q1/2P5/1PQ4K/5q2 w - - 0 42",
+   "kind": "material",
+   "finalSan": "Kxe8",
+   "gain": 14,
+   "checkedReplies": 20,
+   "checkedAlternatives": 1,
+   "explanation": "Kxe8 culmina la combinació: el guany material ja s’ha produït i es conserven almenys 14 punts nets després de qualsevol resposta immediata legal. Stockfish confirma que la millor defensa no iguala la posició.",
+   "uniqueness": "Cap altra jugada legal culmina aquest guany material ara. Stockfish també descarta una altra continuació amb avantatge decisiu.",
+   "alternativeSan": "Kd7",
+   "alternativeLine": [
+    "Kd7",
+    "Qxh7+",
+    "Kc6",
+    "Qc7+"
+   ],
+   "alternativeEval": {
+    "type": "cp",
+    "value": 271
+   },
+   "minDepth": 14,
+   "requestedDepth": 16,
+   "sacrifices": []
+  },
+  "finalMotif": "major_win",
+  "finalMotifs": [
+   "major_win"
+  ],
+  "finalMotifLabel": "guany de dama o torre",
+  "finalMotifReason": "La línia captura una peça major i acaba amb 17 punts nets de material a favor.",
+  "origin": "engine_selfplay",
+  "sourceGameId": null,
+  "sourceFen": "3k4/7n/1p1P4/P1p5/6q1/2P1R2p/1PQ3p1/5RK1 b - - 1 39",
+  "sourceMoveNumber": null,
+  "adaptationNote": null,
+  "difficultyPercent": 32,
+  "ratingEstimate": null,
+  "pv": [
+   "h3h2",
+   "g1h2",
+   "g2f1q",
+   "e3e8",
+   "d8e8"
+  ],
+  "evalBefore": 2034,
+  "publishedAt": 1797598501647
+ },
+ {
+  "id": "hgr_4k2Bp2b3P2n1p31B1n1pR13P4b2KPP2r4P26R1b",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "source": "reserve",
+  "fen": "4k2B/p2b3P/2n1p3/1B1n1pR1/3P4/b2KPP2/r4P2/6R1 b - - 2 37",
+  "sideToMove": "b",
+  "line": [
+   "c6e5",
+   "d4e5",
+   "d7b5",
+   "d3d4",
+   "a2d2"
+  ],
+  "sanLine": [
+   "Ne5+",
+   "dxe5",
+   "Bxb5+",
+   "Kd4",
+   "Rd2#"
+  ],
+  "finalType": "mate",
+  "difficulty": 66,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "bestMove": "c6e5",
+  "bestMoveSan": "Ne5+",
+  "solutionMoves": [
+   "c6e5",
+   "d7b5",
+   "a2d2"
+  ],
+  "replyMoves": [
+   "d4e5",
+   "d3d4"
+  ],
+  "theme": "mate",
+  "tacticKind": "escac i mat",
+  "playerMove": null,
+  "conclusion": {
+   "version": 1,
+   "fen": "4k2B/p2b3P/2n1p3/1B1n1pR1/3P4/b2KPP2/r4P2/6R1 b - - 2 37",
+   "line": [
+    "c6e5",
+    "d4e5",
+    "d7b5",
+    "d3d4",
+    "a2d2"
+   ],
+   "finalFen": "4k2B/p6P/4p3/1b1nPpR1/3K4/b3PP2/3r1P2/6R1 w - - 2 40",
+   "kind": "mate",
+   "finalSan": "Rd2#",
+   "gain": null,
+   "checkedReplies": 0,
+   "checkedAlternatives": 36,
+   "explanation": "Rd2# és escac i mat: el rei està amenaçat i el rival no té cap resposta legal.",
+   "uniqueness": "S’han comprovat les altres 36 jugades legals: cap no fa mat en aquesta posició.",
+   "alternativeSan": "Bf8",
+   "alternativeLine": [
+    "Bf8",
+    "Rxf5",
+    "Ra4#"
+   ],
+   "alternativeEval": {
+    "type": "mate",
+    "value": 2
+   },
+   "minDepth": 14,
+   "requestedDepth": 16,
+   "sacrifices": [
+    {
+     "step": 1,
+     "offered": "n",
+     "offerUci": "c6e5",
+     "replyUci": "d4e5",
+     "square": "e5",
+     "loss": 3,
+     "kingInCheck": false,
+     "checkedDefenses": 2,
+     "compensationKind": "mate",
+     "continuationType": "mate",
+     "continuationEval": 2
+    }
+   ]
+  },
+  "finalMotif": "mate",
+  "finalMotifs": [
+   "mate",
+   "check"
+  ],
+  "finalMotifLabel": "escac i mat",
+  "finalMotifReason": "La seqüència acaba en escac i mat.",
+  "origin": "engine_selfplay",
+  "sourceGameId": null,
+  "sourceFen": "4k2B/p2b3P/2n1p3/1B1n1pR1/3P4/b2KPP2/r4P2/6R1 b - - 2 37",
+  "sourceMoveNumber": null,
+  "adaptationNote": null,
+  "difficultyPercent": 66,
+  "ratingEstimate": null,
+  "pv": [
+   "c6e5",
+   "d4e5",
+   "d7b5",
+   "d3d4",
+   "a2d2"
+  ],
+  "evalBefore": 9970,
+  "publishedAt": 1797598407176
+ },
+ {
+  "id": "hgr_5n1k8p3Q32p3K14B2P8Pq68w",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "source": "reserve",
+  "fen": "5n1k/8/p3Q3/2p3K1/4B2P/8/Pq6/8 w - - 0 41",
+  "sideToMove": "w",
+  "line": [
+   "e6h6",
+   "h8g8",
+   "e4d5",
+   "f8e6",
+   "d5e6"
+  ],
+  "sanLine": [
+   "Qh6+",
+   "Kg8",
+   "Bd5+",
+   "Ne6+",
+   "Bxe6#"
+  ],
+  "finalType": "mate",
+  "difficulty": 49,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "bestMove": "e6h6",
+  "bestMoveSan": "Qh6+",
+  "solutionMoves": [
+   "e6h6",
+   "e4d5",
+   "d5e6"
+  ],
+  "replyMoves": [
+   "h8g8",
+   "f8e6"
+  ],
+  "theme": "mate",
+  "tacticKind": "escac i mat",
+  "playerMove": null,
+  "conclusion": {
+   "version": 1,
+   "fen": "5n1k/8/p3Q3/2p3K1/4B2P/8/Pq6/8 w - - 0 41",
+   "line": [
+    "e6h6",
+    "h8g8",
+    "e4d5",
+    "f8e6",
+    "d5e6"
+   ],
+   "finalFen": "6k1/8/p3B2Q/2p3K1/7P/8/Pq6/8 b - - 0 43",
+   "kind": "mate",
+   "finalSan": "Bxe6#",
+   "gain": null,
+   "checkedReplies": 0,
+   "checkedAlternatives": 5,
+   "explanation": "Bxe6# és escac i mat: el rei està amenaçat i el rival no té cap resposta legal.",
+   "uniqueness": "S’han comprovat les altres 5 jugades legals: cap no fa mat en aquesta posició.",
+   "alternativeSan": "Qxe6+",
+   "alternativeLine": [
+    "Qxe6+",
+    "Kf8",
+    "Qf7#"
+   ],
+   "alternativeEval": {
+    "type": "mate",
+    "value": 2
+   },
+   "minDepth": 14,
+   "requestedDepth": 16,
+   "sacrifices": []
+  },
+  "finalMotif": "mate",
+  "finalMotifs": [
+   "mate",
+   "check"
+  ],
+  "finalMotifLabel": "escac i mat",
+  "finalMotifReason": "La seqüència acaba en escac i mat.",
+  "origin": "engine_selfplay",
+  "sourceGameId": null,
+  "sourceFen": "5n1k/8/p3Q3/2p3K1/4B2P/8/Pq6/8 w - - 0 41",
+  "sourceMoveNumber": null,
+  "adaptationNote": null,
+  "difficultyPercent": 49,
+  "ratingEstimate": null,
+  "pv": [
+   "e6h6",
+   "h8g8",
+   "e4d5",
+   "f8e6",
+   "d5e6"
+  ],
+  "evalBefore": 9970,
+  "publishedAt": 1797598322516
+ },
+ {
   "id": "hgr_5r24kPpNp71pp4p6b18PP1K45R2w",
   "createdAt": 0,
   "updatedAt": 0,
