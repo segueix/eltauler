@@ -7,6 +7,99 @@
 // >>> RESERVA (generat) >>>
 const RESERVE = [
  {
+  "fen": "8/5pkp/p3pb2/P7/8/4P3/3Q1PPK/1qq5 b - - 1 43",
+  "solutionMoves": [
+   "c1h1",
+   "b1e4",
+   "h1g2"
+  ],
+  "replyMoves": [
+   "h2g3",
+   "d2c3"
+  ],
+  "stepAlternatives": [],
+  "stepEvals": [],
+  "stepPvs": [],
+  "conclusion": {
+   "version": 1,
+   "fen": "8/5pkp/p3pb2/P7/8/4P3/3Q1PPK/1qq5 b - - 1 43",
+   "line": [
+    "c1h1",
+    "h2g3",
+    "b1e4",
+    "d2c3",
+    "h1g2"
+   ],
+   "finalFen": "8/5pkp/p3pb2/P7/4q3/2Q1P1K1/5Pq1/8 w - - 0 46",
+   "kind": "mate",
+   "finalSan": "Qhxg2#",
+   "gain": null,
+   "checkedReplies": 0,
+   "checkedAlternatives": 45,
+   "explanation": "Qhxg2# culmina un mat forçat en tres jugades, demostrat comprovant totes les defenses legals.",
+   "uniqueness": "Una única primera jugada força mat en tres; s’han comprovat exhaustivament les defenses possibles.",
+   "alternativeSan": null,
+   "alternativeLine": [],
+   "alternativeEval": null,
+   "minDepth": 0,
+   "requestedDepth": 0,
+   "sacrifices": [],
+   "proofMethod": "exhaustive_mate_tree",
+   "proofNodes": 27726
+  },
+  "id": "hgr_85pkpp3pb2P784P33Q1PPK1qq5b",
+  "source": "reserve",
+  "sideToMove": "b",
+  "line": [
+   "c1h1",
+   "h2g3",
+   "b1e4",
+   "d2c3",
+   "h1g2"
+  ],
+  "sanLine": [
+   "Qh1+",
+   "Kg3",
+   "Qe4",
+   "Qc3",
+   "Qhxg2#"
+  ],
+  "bestMove": "c1h1",
+  "bestMoveSan": "Qh1+",
+  "finalType": "mate",
+  "finalMotif": "mate",
+  "finalMotifs": [
+   "mate"
+  ],
+  "theme": "mate",
+  "tacticKind": "escac i mat",
+  "difficulty": 75,
+  "difficultyPercent": 75,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "playerMove": null,
+  "origin": "stockfish19_lozza3_mate3",
+  "sourceGameId": null,
+  "sourceFen": "8/5pkp/p3pb2/P7/8/4P3/3Q1PPK/1qq5 b - - 1 43",
+  "sourceMoveNumber": 43,
+  "adaptationNote": null,
+  "pv": [
+   "c1h1",
+   "h2g3",
+   "b1e4",
+   "d2c3",
+   "h1g2"
+  ],
+  "evalBefore": null,
+  "ratingEstimate": null,
+  "createdAt": 0,
+  "updatedAt": 0,
+  "publishedAt": 1797787787159
+ },
+ {
   "id": "hgr_3r4k3r3p4R2q6p3p1Q26PK81R6w",
   "createdAt": 0,
   "updatedAt": 0,
