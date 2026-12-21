@@ -7,6 +7,315 @@
 // >>> RESERVA (generat) >>>
 const RESERVE = [
  {
+  "id": "hgr_r1bq1rk11p2bpp1p1n4p3NP31P5BP4N25PPPR2Q1",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "source": "reserve",
+  "fen": "r1bq1rk1/1p2bpp1/p1n4p/3NP3/1P5B/P4N2/5PPP/R2Q1RK1 w - - 1 17",
+  "sideToMove": "w",
+  "line": [
+   "d5e7",
+   "c6e7",
+   "d1d8",
+   "f8d8",
+   "h4e7"
+  ],
+  "sanLine": [
+   "Nxe7+",
+   "Nxe7",
+   "Qxd8",
+   "Rxd8",
+   "Bxe7"
+  ],
+  "finalType": "major_win",
+  "difficulty": 36,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "bestMove": "d5e7",
+  "bestMoveSan": "Nxe7+",
+  "solutionMoves": [
+   "d5e7",
+   "d1d8",
+   "h4e7"
+  ],
+  "replyMoves": [
+   "c6e7",
+   "f8d8"
+  ],
+  "theme": "major_win",
+  "tacticKind": "guany de dama o torre",
+  "playerMove": null,
+  "conclusion": {
+   "version": 1,
+   "fen": "r1bq1rk1/1p2bpp1/p1n4p/3NP3/1P5B/P4N2/5PPP/R2Q1RK1 w - - 1 17",
+   "line": [
+    "d5e7",
+    "c6e7",
+    "d1d8",
+    "f8d8",
+    "h4e7"
+   ],
+   "finalFen": "r1br2k1/1p2Bpp1/p6p/4P3/1P6/P4N2/5PPP/R4RK1 b - - 0 19",
+   "kind": "material",
+   "finalSan": "Bxe7",
+   "gain": 3,
+   "checkedReplies": 26,
+   "checkedAlternatives": 23,
+   "explanation": "Bxe7 culmina la combinació: el guany material ja s’ha produït i es conserven almenys 3 punts nets després de qualsevol resposta immediata legal. Stockfish confirma que la millor defensa no iguala la posició.",
+   "uniqueness": "Cap altra jugada legal culmina aquest guany material ara. Stockfish també descarta una altra continuació amb avantatge decisiu.",
+   "alternativeSan": "Rad1",
+   "alternativeLine": [
+    "Rad1",
+    "Rxd1",
+    "Rxd1",
+    "Nc6"
+   ],
+   "alternativeEval": {
+    "type": "cp",
+    "value": 37
+   },
+   "minDepth": 14,
+   "requestedDepth": 16,
+   "sacrifices": []
+  },
+  "finalMotif": "major_win",
+  "finalMotifs": [
+   "major_win"
+  ],
+  "finalMotifLabel": "guany de dama o torre",
+  "finalMotifReason": "La línia captura una peça major i acaba amb 3 punts nets de material a favor.",
+  "origin": "engine_selfplay",
+  "sourceGameId": null,
+  "sourceFen": "r1bq1rk1/1p2bpp1/p1n4p/3NP3/1P5B/P4N2/5PPP/R2Q1RK1 w - - 1 17",
+  "sourceMoveNumber": null,
+  "adaptationNote": null,
+  "difficultyPercent": 36,
+  "ratingEstimate": null,
+  "pv": [
+   "d5e7",
+   "c6e7",
+   "d1d8",
+   "f8d8",
+   "h4e7"
+  ],
+  "evalBefore": 503,
+  "publishedAt": 1797867326836
+ },
+ {
+  "id": "hgr_87k1p4qN3p41P1P43b1r23B2pQ6K1w",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "source": "reserve",
+  "fen": "8/7k/1p4qN/3p4/1P1P4/3b1r2/3B2pQ/6K1 w - - 0 54",
+  "sideToMove": "w",
+  "line": [
+   "h6f5",
+   "h7g8",
+   "f5e7",
+   "g8f7",
+   "e7g6"
+  ],
+  "sanLine": [
+   "Nf5+",
+   "Kg8",
+   "Ne7+",
+   "Kf7",
+   "Nxg6"
+  ],
+  "finalType": "fork",
+  "difficulty": 37,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "bestMove": "h6f5",
+  "bestMoveSan": "Nf5+",
+  "solutionMoves": [
+   "h6f5",
+   "f5e7",
+   "e7g6"
+  ],
+  "replyMoves": [
+   "h7g8",
+   "g8f7"
+  ],
+  "theme": "fork",
+  "tacticKind": "forquilla",
+  "playerMove": null,
+  "conclusion": {
+   "version": 1,
+   "fen": "8/7k/1p4qN/3p4/1P1P4/3b1r2/3B2pQ/6K1 w - - 0 54",
+   "line": [
+    "h6f5",
+    "h7g8",
+    "f5e7",
+    "g8f7",
+    "e7g6"
+   ],
+   "finalFen": "8/5k2/1p4N1/3p4/1P1P4/3b1r2/3B2pQ/6K1 b - - 0 56",
+   "kind": "material",
+   "finalSan": "Nxg6",
+   "gain": 6,
+   "checkedReplies": 25,
+   "checkedAlternatives": 27,
+   "explanation": "Nxg6 culmina la combinació: el guany material ja s’ha produït i es conserven almenys 6 punts nets després de qualsevol resposta immediata legal. Stockfish confirma que la millor defensa no iguala la posició.",
+   "uniqueness": "Cap altra jugada legal culmina aquest guany material ara. Stockfish també descarta una altra continuació amb avantatge decisiu.",
+   "alternativeSan": "Qf4+",
+   "alternativeLine": [
+    "Qf4+",
+    "Rxf4",
+    "Nxg6",
+    "Rf1+"
+   ],
+   "alternativeEval": {
+    "type": "cp",
+    "value": -725
+   },
+   "minDepth": 14,
+   "requestedDepth": 16,
+   "sacrifices": []
+  },
+  "finalMotif": "fork",
+  "finalMotifs": [
+   "fork",
+   "major_win"
+  ],
+  "finalMotifLabel": "forquilla",
+  "finalMotifReason": "Segona jugada (Ne7+): El cavall a e7 ataca alhora el rei i la dama. La jugada final (Nxg6) en cobra el guany.",
+  "origin": "engine_selfplay",
+  "sourceGameId": null,
+  "sourceFen": "8/7k/1p4qN/3p4/1P1P4/3b1r2/3B2pQ/6K1 w - - 0 54",
+  "sourceMoveNumber": null,
+  "adaptationNote": null,
+  "difficultyPercent": 37,
+  "ratingEstimate": null,
+  "pv": [
+   "h6f5",
+   "h7g8",
+   "f5e7",
+   "g8f7",
+   "e7g6"
+  ],
+  "evalBefore": 562,
+  "publishedAt": 1797867139991
+ },
+ {
+  "id": "hgr_8p1R51p2rqk18P6p1Q4P17K8w",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "source": "reserve",
+  "fen": "8/p1R5/1p2rqk1/8/P6p/1Q4P1/7K/8 w - - 8 47",
+  "sideToMove": "w",
+  "line": [
+   "b3d3",
+   "f6f5",
+   "c7g7",
+   "g6g7",
+   "d3f5"
+  ],
+  "sanLine": [
+   "Qd3+",
+   "Qf5",
+   "Rg7+",
+   "Kxg7",
+   "Qxf5"
+  ],
+  "finalType": "major_win",
+  "difficulty": 56,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "bestMove": "b3d3",
+  "bestMoveSan": "Qd3+",
+  "solutionMoves": [
+   "b3d3",
+   "c7g7",
+   "d3f5"
+  ],
+  "replyMoves": [
+   "f6f5",
+   "g6g7"
+  ],
+  "theme": "major_win",
+  "tacticKind": "guany de dama o torre",
+  "playerMove": null,
+  "conclusion": {
+   "version": 1,
+   "fen": "8/p1R5/1p2rqk1/8/P6p/1Q4P1/7K/8 w - - 8 47",
+   "line": [
+    "b3d3",
+    "f6f5",
+    "c7g7",
+    "g6g7",
+    "d3f5"
+   ],
+   "finalFen": "8/p5k1/1p2r3/5Q2/P6p/6P1/7K/8 b - - 0 49",
+   "kind": "material",
+   "finalSan": "Qxf5",
+   "gain": 3,
+   "checkedReplies": 20,
+   "checkedAlternatives": 26,
+   "explanation": "Qxf5 culmina la combinació: el guany material ja s’ha produït i es conserven almenys 3 punts nets després de qualsevol resposta immediata legal. Stockfish confirma que la millor defensa no iguala la posició.",
+   "uniqueness": "Cap altra jugada legal culmina aquest guany material ara. Stockfish també descarta una altra continuació amb avantatge decisiu.",
+   "alternativeSan": "Qc3+",
+   "alternativeLine": [
+    "Qc3+",
+    "Kh7",
+    "Qb2",
+    "hxg3+"
+   ],
+   "alternativeEval": {
+    "type": "cp",
+    "value": -914
+   },
+   "minDepth": 14,
+   "requestedDepth": 16,
+   "sacrifices": [
+    {
+     "step": 2,
+     "offered": "r",
+     "offerUci": "c7g7",
+     "replyUci": "g6g7",
+     "square": "g7",
+     "loss": 5,
+     "kingInCheck": false,
+     "checkedDefenses": 2,
+     "compensationKind": "material",
+     "continuationType": "cp",
+     "continuationEval": 589
+    }
+   ]
+  },
+  "finalMotif": "major_win",
+  "finalMotifs": [
+   "major_win"
+  ],
+  "finalMotifLabel": "guany de dama o torre",
+  "finalMotifReason": "La línia captura una peça major i acaba amb 4 punts nets de material a favor.",
+  "origin": "engine_selfplay",
+  "sourceGameId": null,
+  "sourceFen": "8/p1R5/1p2rqk1/8/P6p/1Q4P1/7K/8 w - - 8 47",
+  "sourceMoveNumber": null,
+  "adaptationNote": null,
+  "difficultyPercent": 56,
+  "ratingEstimate": null,
+  "pv": [
+   "b3d3",
+   "f6f5",
+   "c7g7",
+   "g6g7",
+   "d3f5"
+  ],
+  "evalBefore": 532,
+  "publishedAt": 1797867091845
+ },
+ {
   "id": "hgr_85R23p1Ppkppr3qp8P3Q31P3PPK8w",
   "createdAt": 0,
   "updatedAt": 0,
