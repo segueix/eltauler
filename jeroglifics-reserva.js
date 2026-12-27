@@ -7,6 +7,307 @@
 // >>> RESERVA (generat) >>>
 const RESERVE = [
  {
+  "id": "hgr_r4k2pb1q3p4r32p52B5PP4Q11B3P1PR5K1w",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "source": "reserve",
+  "fen": "r4k2/pb1q3p/4r3/2p5/2B5/PP4Q1/1B3P1P/R5K1 w - - 0 30",
+  "sideToMove": "w",
+  "line": [
+   "c4e6",
+   "d7e6",
+   "g3g7",
+   "f8e8",
+   "g7b7"
+  ],
+  "sanLine": [
+   "Bxe6",
+   "Qxe6",
+   "Qg7+",
+   "Ke8",
+   "Qxb7"
+  ],
+  "finalType": "fork",
+  "difficulty": 39,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "bestMove": "c4e6",
+  "bestMoveSan": "Bxe6",
+  "solutionMoves": [
+   "c4e6",
+   "g3g7",
+   "g7b7"
+  ],
+  "replyMoves": [
+   "d7e6",
+   "f8e8"
+  ],
+  "theme": "fork",
+  "tacticKind": "forquilla",
+  "playerMove": null,
+  "conclusion": {
+   "version": 1,
+   "fen": "r4k2/pb1q3p/4r3/2p5/2B5/PP4Q1/1B3P1P/R5K1 w - - 0 30",
+   "line": [
+    "c4e6",
+    "d7e6",
+    "g3g7",
+    "f8e8",
+    "g7b7"
+   ],
+   "finalFen": "r3k3/pQ5p/4q3/2p5/8/PP6/1B3P1P/R5K1 b - - 0 32",
+   "kind": "material",
+   "finalSan": "Qxb7",
+   "gain": 4,
+   "checkedReplies": 33,
+   "checkedAlternatives": 36,
+   "explanation": "Qxb7 culmina la combinació: el guany material ja s’ha produït i es conserven almenys 4 punts nets després de qualsevol resposta immediata legal. Stockfish confirma que la millor defensa no iguala la posició.",
+   "uniqueness": "Cap altra jugada legal culmina aquest guany material ara. Stockfish també descarta una altra continuació amb avantatge decisiu.",
+   "alternativeSan": "Rc1",
+   "alternativeLine": [
+    "Rc1",
+    "Qe4",
+    "Qe5+",
+    "Qxe5"
+   ],
+   "alternativeEval": {
+    "type": "cp",
+    "value": 62
+   },
+   "minDepth": 14,
+   "requestedDepth": 16,
+   "sacrifices": []
+  },
+  "finalMotif": "fork",
+  "finalMotifs": [
+   "fork",
+   "major_win"
+  ],
+  "finalMotifLabel": "forquilla",
+  "finalMotifReason": "Segona jugada (Qg7+): La dama a g7 ataca alhora el rei i l'alfil. La jugada final (Qxb7) en cobra el guany.",
+  "origin": "engine_selfplay",
+  "sourceGameId": null,
+  "sourceFen": "r4k2/pb1q3p/4r3/2p5/2B5/PP4Q1/1B3P1P/R5K1 w - - 0 30",
+  "sourceMoveNumber": null,
+  "adaptationNote": null,
+  "difficultyPercent": 39,
+  "ratingEstimate": null,
+  "pv": [
+   "c4e6",
+   "d7e6",
+   "g3g7",
+   "f8e8",
+   "g7b7"
+  ],
+  "evalBefore": 506,
+  "publishedAt": 1798378343537
+ },
+ {
+  "id": "hgr_3rk2rpp2n2p4B33N3n7P5P2Pq2P3R2QK1N1wQk",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "source": "reserve",
+  "fen": "3rk2r/pp2n2p/4B3/3N3n/7P/5P2/Pq2P3/R2QK1N1 w Qk - 0 20",
+  "sideToMove": "w",
+  "line": [
+   "d5c7",
+   "e8f8",
+   "d1d8",
+   "f8g7",
+   "d8e7"
+  ],
+  "sanLine": [
+   "Nc7+",
+   "Kf8",
+   "Qxd8+",
+   "Kg7",
+   "Qxe7+"
+  ],
+  "finalType": "fork",
+  "difficulty": 35,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "bestMove": "d5c7",
+  "bestMoveSan": "Nc7+",
+  "solutionMoves": [
+   "d5c7",
+   "d1d8",
+   "d8e7"
+  ],
+  "replyMoves": [
+   "e8f8",
+   "f8g7"
+  ],
+  "theme": "fork",
+  "tacticKind": "forquilla",
+  "playerMove": null,
+  "conclusion": {
+   "version": 1,
+   "fen": "3rk2r/pp2n2p/4B3/3N3n/7P/5P2/Pq2P3/R2QK1N1 w Qk - 0 20",
+   "line": [
+    "d5c7",
+    "e8f8",
+    "d1d8",
+    "f8g7",
+    "d8e7"
+   ],
+   "finalFen": "7r/ppN1Q1kp/4B3/7n/7P/5P2/Pq2P3/R3K1N1 b Q - 0 22",
+   "kind": "material",
+   "finalSan": "Qxe7+",
+   "gain": 8,
+   "checkedReplies": 2,
+   "checkedAlternatives": 41,
+   "explanation": "Qxe7+ culmina la combinació: el guany material ja s’ha produït i es conserven almenys 8 punts nets després de qualsevol resposta immediata legal. Stockfish confirma que la millor defensa no iguala la posició.",
+   "uniqueness": "Cap altra jugada legal culmina aquest guany material ara. Stockfish també descarta una altra continuació amb avantatge decisiu.",
+   "alternativeSan": "Qd1",
+   "alternativeLine": [
+    "Qd1",
+    "Qc3+",
+    "Kf1",
+    "Qxc7"
+   ],
+   "alternativeEval": {
+    "type": "cp",
+    "value": 266
+   },
+   "minDepth": 14,
+   "requestedDepth": 16,
+   "sacrifices": []
+  },
+  "finalMotif": "fork",
+  "finalMotifs": [
+   "fork",
+   "skewer",
+   "major_win",
+   "check"
+  ],
+  "finalMotifLabel": "forquilla",
+  "finalMotifReason": "Segona jugada (Qxd8+): La dama a d8 ataca alhora el cavall i el rei. La jugada final (Qxe7+) en cobra el guany.",
+  "origin": "engine_selfplay",
+  "sourceGameId": null,
+  "sourceFen": "3rk2r/pp2n2p/4B3/3N3n/7P/5P2/Pq2P3/R2QK1N1 w Qk - 0 20",
+  "sourceMoveNumber": null,
+  "adaptationNote": null,
+  "difficultyPercent": 35,
+  "ratingEstimate": null,
+  "pv": [
+   "d5c7",
+   "e8f8",
+   "d1d8",
+   "f8g7",
+   "d8e7"
+  ],
+  "evalBefore": 9960,
+  "publishedAt": 1798378327399
+ },
+ {
+  "id": "hgr_3r1k1rppN1n2p4B37n7P5P2Pq2P3R2QK1N1wQ",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "source": "reserve",
+  "fen": "3r1k1r/ppN1n2p/4B3/7n/7P/5P2/Pq2P3/R2QK1N1 w Q - 2 21",
+  "sideToMove": "w",
+  "line": [
+   "d1d8",
+   "f8g7",
+   "d8e7",
+   "g7h6",
+   "e7g5"
+  ],
+  "sanLine": [
+   "Qxd8+",
+   "Kg7",
+   "Qxe7+",
+   "Kh6",
+   "Qg5#"
+  ],
+  "finalType": "mate",
+  "difficulty": 54,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "bestMove": "d1d8",
+  "bestMoveSan": "Qxd8+",
+  "solutionMoves": [
+   "d1d8",
+   "d8e7",
+   "e7g5"
+  ],
+  "replyMoves": [
+   "f8g7",
+   "g7h6"
+  ],
+  "theme": "mate",
+  "tacticKind": "escac i mat",
+  "playerMove": null,
+  "conclusion": {
+   "version": 1,
+   "fen": "3r1k1r/ppN1n2p/4B3/7n/7P/5P2/Pq2P3/R2QK1N1 w Q - 2 21",
+   "line": [
+    "d1d8",
+    "f8g7",
+    "d8e7",
+    "g7h6",
+    "e7g5"
+   ],
+   "finalFen": "7r/ppN4p/4B2k/6Qn/7P/5P2/Pq2P3/R3K1N1 b Q - 2 23",
+   "kind": "mate",
+   "finalSan": "Qg5#",
+   "gain": null,
+   "checkedReplies": 0,
+   "checkedAlternatives": 39,
+   "explanation": "Qg5# és escac i mat: el rei està amenaçat i el rival no té cap resposta legal.",
+   "uniqueness": "S’han comprovat les altres 39 jugades legals: cap no fa mat en aquesta posició.",
+   "alternativeSan": "Kf2",
+   "alternativeLine": [
+    "Kf2",
+    "Qe5",
+    "Qg5+",
+    "Qxg5"
+   ],
+   "alternativeEval": {
+    "type": "cp",
+    "value": 915
+   },
+   "minDepth": 14,
+   "requestedDepth": 16,
+   "sacrifices": []
+  },
+  "finalMotif": "mate",
+  "finalMotifs": [
+   "mate",
+   "fork",
+   "major_win",
+   "check"
+  ],
+  "finalMotifLabel": "escac i mat",
+  "finalMotifReason": "La seqüència acaba en escac i mat.",
+  "origin": "engine_selfplay",
+  "sourceGameId": null,
+  "sourceFen": "3r1k1r/ppN1n2p/4B3/7n/7P/5P2/Pq2P3/R2QK1N1 w Q - 2 21",
+  "sourceMoveNumber": null,
+  "adaptationNote": null,
+  "difficultyPercent": 54,
+  "ratingEstimate": null,
+  "pv": [
+   "d1d8",
+   "f8g7",
+   "d8e7",
+   "g7h6",
+   "e7g5"
+  ],
+  "evalBefore": 9970,
+  "publishedAt": 1798378326259
+ },
+ {
   "id": "hgr_r5k15ppp4p33p42bPn3q2NP3PQ3PPPR1N3K1b",
   "createdAt": 0,
   "updatedAt": 0,
