@@ -7,6 +7,285 @@
 // >>> RESERVA (generat) >>>
 const RESERVE = [
  {
+  "fen": "2rr3b/5Q2/p1kp4/1p1Npp2/3nP3/P7/1PP2P2/1K6 w - - 4 36",
+  "solutionMoves": [
+   "f7a7",
+   "a3a4",
+   "a7c7"
+  ],
+  "replyMoves": [
+   "b5b4",
+   "c8c7"
+  ],
+  "stepAlternatives": [],
+  "stepEvals": [],
+  "stepPvs": [],
+  "conclusion": {
+   "version": 1,
+   "fen": "2rr3b/5Q2/p1kp4/1p1Npp2/3nP3/P7/1PP2P2/1K6 w - - 4 36",
+   "line": [
+    "f7a7",
+    "b5b4",
+    "a3a4",
+    "c8c7",
+    "a7c7"
+   ],
+   "finalFen": "3r3b/2Q5/p1kp4/3Npp2/Pp1nP3/8/1PP2P2/1K6 b - - 0 38",
+   "kind": "mate",
+   "finalSan": "Qxc7#",
+   "gain": null,
+   "checkedReplies": 0,
+   "checkedAlternatives": 33,
+   "explanation": "Qxc7# culmina un mat forçat en tres jugades, demostrat comprovant totes les defenses legals.",
+   "uniqueness": "Una única primera jugada força mat en tres; s’han comprovat exhaustivament les defenses possibles.",
+   "alternativeSan": null,
+   "alternativeLine": [],
+   "alternativeEval": null,
+   "minDepth": 0,
+   "requestedDepth": 0,
+   "sacrifices": [],
+   "proofMethod": "exhaustive_mate_tree",
+   "proofNodes": 19970
+  },
+  "id": "hgr_2rr3b5Q2p1kp41p1Npp23nP3P71PP2P21K6w",
+  "source": "reserve",
+  "sideToMove": "w",
+  "line": [
+   "f7a7",
+   "b5b4",
+   "a3a4",
+   "c8c7",
+   "a7c7"
+  ],
+  "sanLine": [
+   "Qa7",
+   "b4",
+   "a4",
+   "Rc7",
+   "Qxc7#"
+  ],
+  "bestMove": "f7a7",
+  "bestMoveSan": "Qa7",
+  "finalType": "mate",
+  "finalMotif": "mate",
+  "finalMotifs": [
+   "mate"
+  ],
+  "theme": "mate",
+  "tacticKind": "escac i mat",
+  "difficulty": 75,
+  "difficultyPercent": 75,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "playerMove": null,
+  "origin": "stockfish19_lozza3_mate3",
+  "sourceGameId": null,
+  "sourceFen": "2rr3b/5Q2/p1kp4/1p1Npp2/3nP3/P7/1PP2P2/1K6 w - - 4 36",
+  "sourceMoveNumber": 36,
+  "adaptationNote": null,
+  "pv": [
+   "f7a7",
+   "b5b4",
+   "a3a4",
+   "c8c7",
+   "a7c7"
+  ],
+  "evalBefore": null,
+  "ratingEstimate": null,
+  "createdAt": 0,
+  "updatedAt": 0,
+  "publishedAt": 1798497884111
+ },
+ {
+  "fen": "5r1k/6pp/p2r4/7q/PpB1bP2/3nP3/1PQ3PP/R1B2R1K b - - 0 30",
+  "solutionMoves": [
+   "d6h6",
+   "h5h3",
+   "h3h2"
+  ],
+  "replyMoves": [
+   "h2h3",
+   "h1g1"
+  ],
+  "stepAlternatives": [],
+  "stepEvals": [],
+  "stepPvs": [],
+  "conclusion": {
+   "version": 1,
+   "fen": "5r1k/6pp/p2r4/7q/PpB1bP2/3nP3/1PQ3PP/R1B2R1K b - - 0 30",
+   "line": [
+    "d6h6",
+    "h2h3",
+    "h5h3",
+    "h1g1",
+    "h3h2"
+   ],
+   "finalFen": "5r1k/6pp/p6r/8/PpB1bP2/3nP3/1PQ3Pq/R1B2RK1 w - - 2 33",
+   "kind": "mate",
+   "finalSan": "Qh2#",
+   "gain": null,
+   "checkedReplies": 0,
+   "checkedAlternatives": 57,
+   "explanation": "Qh2# culmina un mat forçat en tres jugades, demostrat comprovant totes les defenses legals.",
+   "uniqueness": "Una única primera jugada força mat en tres; s’han comprovat exhaustivament les defenses possibles.",
+   "alternativeSan": null,
+   "alternativeLine": [],
+   "alternativeEval": null,
+   "minDepth": 0,
+   "requestedDepth": 0,
+   "sacrifices": [],
+   "proofMethod": "exhaustive_mate_tree",
+   "proofNodes": 76048
+  },
+  "id": "hgr_5r1k6ppp2r47qPpB1bP23nP31PQ3PPR1B2R1Kb",
+  "source": "reserve",
+  "sideToMove": "b",
+  "line": [
+   "d6h6",
+   "h2h3",
+   "h5h3",
+   "h1g1",
+   "h3h2"
+  ],
+  "sanLine": [
+   "Rh6",
+   "h3",
+   "Qxh3+",
+   "Kg1",
+   "Qh2#"
+  ],
+  "bestMove": "d6h6",
+  "bestMoveSan": "Rh6",
+  "finalType": "mate",
+  "finalMotif": "mate",
+  "finalMotifs": [
+   "mate"
+  ],
+  "theme": "mate",
+  "tacticKind": "escac i mat",
+  "difficulty": 75,
+  "difficultyPercent": 75,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "playerMove": null,
+  "origin": "stockfish19_lozza3_mate3",
+  "sourceGameId": null,
+  "sourceFen": "5r1k/6pp/p2r4/7q/PpB1bP2/3nP3/1PQ3PP/R1B2R1K b - - 0 30",
+  "sourceMoveNumber": 30,
+  "adaptationNote": null,
+  "pv": [
+   "d6h6",
+   "h2h3",
+   "h5h3",
+   "h1g1",
+   "h3h2"
+  ],
+  "evalBefore": null,
+  "ratingEstimate": null,
+  "createdAt": 0,
+  "updatedAt": 0,
+  "publishedAt": 1798497784555
+ },
+ {
+  "fen": "4kr2/2p2p1p/4bnpP/4P3/p2R4/P7/1PP3P1/2KR4 w - - 0 29",
+  "solutionMoves": [
+   "e5f6",
+   "d4d7",
+   "d7d8"
+  ],
+  "replyMoves": [
+   "e6d7",
+   "f8g8"
+  ],
+  "stepAlternatives": [],
+  "stepEvals": [],
+  "stepPvs": [],
+  "conclusion": {
+   "version": 1,
+   "fen": "4kr2/2p2p1p/4bnpP/4P3/p2R4/P7/1PP3P1/2KR4 w - - 0 29",
+   "line": [
+    "e5f6",
+    "e6d7",
+    "d4d7",
+    "f8g8",
+    "d7d8"
+   ],
+   "finalFen": "3Rk1r1/2p2p1p/5PpP/8/p7/P7/1PP3P1/2KR4 b - - 2 31",
+   "kind": "mate",
+   "finalSan": "Rd8#",
+   "gain": null,
+   "checkedReplies": 0,
+   "checkedAlternatives": 27,
+   "explanation": "Rd8# culmina un mat forçat en tres jugades, demostrat comprovant totes les defenses legals.",
+   "uniqueness": "Una única primera jugada força mat en tres; s’han comprovat exhaustivament les defenses possibles.",
+   "alternativeSan": null,
+   "alternativeLine": [],
+   "alternativeEval": null,
+   "minDepth": 0,
+   "requestedDepth": 0,
+   "sacrifices": [],
+   "proofMethod": "exhaustive_mate_tree",
+   "proofNodes": 14053
+  },
+  "id": "hgr_4kr22p2p1p4bnpP4P3p2R4P71PP3P12KR4w",
+  "source": "reserve",
+  "sideToMove": "w",
+  "line": [
+   "e5f6",
+   "e6d7",
+   "d4d7",
+   "f8g8",
+   "d7d8"
+  ],
+  "sanLine": [
+   "exf6",
+   "Bd7",
+   "Rxd7",
+   "Rg8",
+   "Rd8#"
+  ],
+  "bestMove": "e5f6",
+  "bestMoveSan": "exf6",
+  "finalType": "mate",
+  "finalMotif": "mate",
+  "finalMotifs": [
+   "mate"
+  ],
+  "theme": "mate",
+  "tacticKind": "escac i mat",
+  "difficulty": 75,
+  "difficultyPercent": 75,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "playerMove": null,
+  "origin": "stockfish19_lozza3_mate3",
+  "sourceGameId": null,
+  "sourceFen": "4kr2/2p2p1p/4bnpP/4P3/p2R4/P7/1PP3P1/2KR4 w - - 0 29",
+  "sourceMoveNumber": 29,
+  "adaptationNote": null,
+  "pv": [
+   "e5f6",
+   "e6d7",
+   "d4d7",
+   "f8g8",
+   "d7d8"
+  ],
+  "evalBefore": null,
+  "ratingEstimate": null,
+  "createdAt": 0,
+  "updatedAt": 0,
+  "publishedAt": 1798497701296
+ },
+ {
   "id": "hgr_b2r2k12R2pp11n4q1pP4P13r1P2P3P2R3K3Q8w",
   "createdAt": 0,
   "updatedAt": 0,
