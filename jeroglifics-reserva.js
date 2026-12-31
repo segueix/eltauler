@@ -7,6 +7,331 @@
 // >>> RESERVA (generat) >>>
 const RESERVE = [
  {
+  "id": "hgr_1nk4rQ1p1qp21pp3ppN3p3r3P34R3P4PPP1R4K1w",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "source": "reserve",
+  "fen": "1nk4r/Q1p1qp2/1pp3pp/N3p3/r3P3/4R3/P4PPP/1R4K1 w - - 2 22",
+  "sideToMove": "w",
+  "line": [
+   "a7b8",
+   "c8b8",
+   "a5c6",
+   "b8b7",
+   "c6e7"
+  ],
+  "sanLine": [
+   "Qxb8+",
+   "Kxb8",
+   "Nxc6+",
+   "Kb7",
+   "Nxe7"
+  ],
+  "finalType": "fork",
+  "difficulty": 58,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "bestMove": "a7b8",
+  "bestMoveSan": "Qxb8+",
+  "solutionMoves": [
+   "a7b8",
+   "a5c6",
+   "c6e7"
+  ],
+  "replyMoves": [
+   "c8b8",
+   "b8b7"
+  ],
+  "theme": "fork",
+  "tacticKind": "forquilla",
+  "playerMove": null,
+  "conclusion": {
+   "version": 1,
+   "fen": "1nk4r/Q1p1qp2/1pp3pp/N3p3/r3P3/4R3/P4PPP/1R4K1 w - - 2 22",
+   "line": [
+    "a7b8",
+    "c8b8",
+    "a5c6",
+    "b8b7",
+    "c6e7"
+   ],
+   "finalFen": "7r/1kp1Np2/1p4pp/4p3/r3P3/4R3/P4PPP/1R4K1 b - - 0 24",
+   "kind": "material",
+   "finalSan": "Nxe7",
+   "gain": 3,
+   "checkedReplies": 29,
+   "checkedAlternatives": 35,
+   "explanation": "Nxe7 culmina la combinació: el guany material ja s’ha produït i es conserven almenys 3 punts nets després de qualsevol resposta immediata legal. Stockfish confirma que la millor defensa no iguala la posició.",
+   "uniqueness": "Cap altra jugada legal culmina aquest guany material ara. Stockfish també descarta una altra continuació amb avantatge decisiu.",
+   "alternativeSan": "Rxb6+",
+   "alternativeLine": [
+    "Rxb6+",
+    "cxb6",
+    "Nxe7",
+    "Rxa2"
+   ],
+   "alternativeEval": {
+    "type": "cp",
+    "value": -452
+   },
+   "minDepth": 14,
+   "requestedDepth": 16,
+   "sacrifices": [
+    {
+     "step": 1,
+     "offered": "q",
+     "offerUci": "a7b8",
+     "replyUci": "c8b8",
+     "square": "b8",
+     "loss": 6,
+     "kingInCheck": false,
+     "checkedDefenses": 2,
+     "compensationKind": "material",
+     "continuationType": "cp",
+     "continuationEval": 439
+    }
+   ]
+  },
+  "finalMotif": "fork",
+  "finalMotifs": [
+   "fork",
+   "major_win"
+  ],
+  "finalMotifLabel": "forquilla",
+  "finalMotifReason": "Segona jugada (Nxc6+): El cavall a c6 ataca alhora la dama i el rei. La jugada final (Nxe7) en cobra el guany.",
+  "origin": "engine_selfplay",
+  "sourceGameId": null,
+  "sourceFen": "1nk4r/Q1p1qp2/1pp3pp/N3p3/r3P3/4R3/P4PPP/1R4K1 w - - 2 22",
+  "sourceMoveNumber": null,
+  "adaptationNote": null,
+  "difficultyPercent": 58,
+  "ratingEstimate": null,
+  "pv": [
+   "a7b8",
+   "c8b8",
+   "a5c6",
+   "b8b7",
+   "c6e7"
+  ],
+  "evalBefore": 394,
+  "publishedAt": 1798728103356
+ },
+ {
+  "id": "hgr_1nk4rQ1p1qp21pp3ppN3p33rP34R3P4PPP1R4K1w",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "source": "reserve",
+  "fen": "1nk4r/Q1p1qp2/1pp3pp/N3p3/3rP3/4R3/P4PPP/1R4K1 w - - 2 22",
+  "sideToMove": "w",
+  "line": [
+   "a7b8",
+   "c8b8",
+   "a5c6",
+   "b8b7",
+   "c6e7"
+  ],
+  "sanLine": [
+   "Qxb8+",
+   "Kxb8",
+   "Nxc6+",
+   "Kb7",
+   "Nxe7"
+  ],
+  "finalType": "fork",
+  "difficulty": 58,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "bestMove": "a7b8",
+  "bestMoveSan": "Qxb8+",
+  "solutionMoves": [
+   "a7b8",
+   "a5c6",
+   "c6e7"
+  ],
+  "replyMoves": [
+   "c8b8",
+   "b8b7"
+  ],
+  "theme": "fork",
+  "tacticKind": "forquilla",
+  "playerMove": null,
+  "conclusion": {
+   "version": 1,
+   "fen": "1nk4r/Q1p1qp2/1pp3pp/N3p3/3rP3/4R3/P4PPP/1R4K1 w - - 2 22",
+   "line": [
+    "a7b8",
+    "c8b8",
+    "a5c6",
+    "b8b7",
+    "c6e7"
+   ],
+   "finalFen": "7r/1kp1Np2/1p4pp/4p3/3rP3/4R3/P4PPP/1R4K1 b - - 0 24",
+   "kind": "material",
+   "finalSan": "Nxe7",
+   "gain": 3,
+   "checkedReplies": 30,
+   "checkedAlternatives": 36,
+   "explanation": "Nxe7 culmina la combinació: el guany material ja s’ha produït i es conserven almenys 3 punts nets després de qualsevol resposta immediata legal. Stockfish confirma que la millor defensa no iguala la posició.",
+   "uniqueness": "Cap altra jugada legal culmina aquest guany material ara. Stockfish també descarta una altra continuació amb avantatge decisiu.",
+   "alternativeSan": "Rc1",
+   "alternativeLine": [
+    "Rc1",
+    "Qc5",
+    "Ree1",
+    "Qxc6"
+   ],
+   "alternativeEval": {
+    "type": "cp",
+    "value": -699
+   },
+   "minDepth": 14,
+   "requestedDepth": 16,
+   "sacrifices": [
+    {
+     "step": 1,
+     "offered": "q",
+     "offerUci": "a7b8",
+     "replyUci": "c8b8",
+     "square": "b8",
+     "loss": 6,
+     "kingInCheck": false,
+     "checkedDefenses": 2,
+     "compensationKind": "material",
+     "continuationType": "cp",
+     "continuationEval": 405
+    }
+   ]
+  },
+  "finalMotif": "fork",
+  "finalMotifs": [
+   "fork",
+   "major_win"
+  ],
+  "finalMotifLabel": "forquilla",
+  "finalMotifReason": "Segona jugada (Nxc6+): El cavall a c6 ataca alhora la dama i el rei i la torre. La jugada final (Nxe7) en cobra el guany.",
+  "origin": "engine_selfplay",
+  "sourceGameId": null,
+  "sourceFen": "1nk4r/Q1p1qp2/1pp3pp/N3p3/3rP3/4R3/P4PPP/1R4K1 w - - 2 22",
+  "sourceMoveNumber": null,
+  "adaptationNote": null,
+  "difficultyPercent": 58,
+  "ratingEstimate": null,
+  "pv": [
+   "a7b8",
+   "c8b8",
+   "a5c6",
+   "b8b7",
+   "c6e7"
+  ],
+  "evalBefore": 354,
+  "publishedAt": 1798728094790
+ },
+ {
+  "id": "hgr_1brq2k1pp3p1p4p33N42RP4P3nN21P3PPPR5K1w",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "source": "reserve",
+  "fen": "1brq2k1/pp3p1p/4p3/3N4/2RP4/P3nN2/1P3PPP/R5K1 w - - 0 25",
+  "sideToMove": "w",
+  "line": [
+   "c4c8",
+   "d8c8",
+   "d5e7",
+   "g8f8",
+   "e7c8"
+  ],
+  "sanLine": [
+   "Rxc8",
+   "Qxc8",
+   "Ne7+",
+   "Kf8",
+   "Nxc8"
+  ],
+  "finalType": "fork",
+  "difficulty": 37,
+  "status": "new",
+  "attempts": 0,
+  "startedAt": null,
+  "solvedAt": null,
+  "deviceCreated": null,
+  "bestMove": "c4c8",
+  "bestMoveSan": "Rxc8",
+  "solutionMoves": [
+   "c4c8",
+   "d5e7",
+   "e7c8"
+  ],
+  "replyMoves": [
+   "d8c8",
+   "g8f8"
+  ],
+  "theme": "fork",
+  "tacticKind": "forquilla",
+  "playerMove": null,
+  "conclusion": {
+   "version": 1,
+   "fen": "1brq2k1/pp3p1p/4p3/3N4/2RP4/P3nN2/1P3PPP/R5K1 w - - 0 25",
+   "line": [
+    "c4c8",
+    "d8c8",
+    "d5e7",
+    "g8f8",
+    "e7c8"
+   ],
+   "finalFen": "1bN2k2/pp3p1p/4p3/8/3P4/P3nN2/1P3PPP/R5K1 b - - 0 27",
+   "kind": "material",
+   "finalSan": "Nxc8",
+   "gain": 8,
+   "checkedReplies": 26,
+   "checkedAlternatives": 26,
+   "explanation": "Nxc8 culmina la combinació: el guany material ja s’ha produït i es conserven almenys 8 punts nets després de qualsevol resposta immediata legal. Stockfish confirma que la millor defensa no iguala la posició.",
+   "uniqueness": "Cap altra jugada legal culmina aquest guany material ara. Stockfish també descarta una altra continuació amb avantatge decisiu.",
+   "alternativeSan": "Ng6+",
+   "alternativeLine": [
+    "Ng6+",
+    "hxg6",
+    "fxe3",
+    "Qc2"
+   ],
+   "alternativeEval": {
+    "type": "cp",
+    "value": -552
+   },
+   "minDepth": 14,
+   "requestedDepth": 16,
+   "sacrifices": []
+  },
+  "finalMotif": "fork",
+  "finalMotifs": [
+   "fork",
+   "major_win"
+  ],
+  "finalMotifLabel": "forquilla",
+  "finalMotifReason": "Segona jugada (Ne7+): El cavall a e7 ataca alhora el rei i la dama. La jugada final (Nxc8) en cobra el guany.",
+  "origin": "engine_selfplay",
+  "sourceGameId": null,
+  "sourceFen": "1brq2k1/pp3p1p/4p3/3N4/2RP4/P3nN2/1P3PPP/R5K1 w - - 0 25",
+  "sourceMoveNumber": null,
+  "adaptationNote": null,
+  "difficultyPercent": 37,
+  "ratingEstimate": null,
+  "pv": [
+   "c4c8",
+   "d8c8",
+   "d5e7",
+   "g8f8",
+   "e7c8"
+  ],
+  "evalBefore": 589,
+  "publishedAt": 1798727974196
+ },
+ {
   "id": "hgr_2b3k11p3p2rR4ppp7P74P1P14P1BP3r1RK1w",
   "createdAt": 0,
   "updatedAt": 0,
